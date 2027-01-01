@@ -153,6 +153,8 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
 .set .mine{margin:18px 0 0;width:100%}.pad{padding:8px 20px 14px}.pad2{margin:0 20px 10px}
 .safe{display:flex;gap:6px;align-items:center}.safe svg{flex:none}
 @media (prefers-reduced-motion:reduce){.scan.busy .net4 i{transform:none;animation:none!important}.scan.busy::after{opacity:0}}
+
+.help ol{margin:0;padding-left:24px;display:grid;gap:9px}.help .btn{margin:8px 0;text-decoration:none}.help p.dim{font-weight:400}.help button{justify-content:center}
 </style></head><body><div id="app"></div><script>(() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -6962,14 +6964,27 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
   var SERVICE = "7b1e4a50-93c2-4f0e-a6d1-5c0f2e9b7a10";
   var OUT = "7b1e4a51-93c2-4f0e-a6d1-5c0f2e9b7a10";
   var IN = "7b1e4a52-93c2-4f0e-a6d1-5c0f2e9b7a10";
-  var _WebTransport_instances, join_fn, again_fn, drop_fn, pump_fn2;
+  function webBluetooth() {
+    const pick2 = (n) => n?.bluetooth || n?.beacio || n?.webble;
+    let b = pick2(globalThis.navigator);
+    if (!b) try {
+      b = globalThis.top !== globalThis && pick2(globalThis.top.navigator);
+    } catch {
+    }
+    return b || void 0;
+  }
+  var _WebTransport_instances, watch_fn, join_fn, again_fn, drop_fn, pump_fn2;
   var WebTransport = class extends Emitter {
-    constructor(ble = globalThis.navigator?.bluetooth) {
+    constructor(find = webBluetooth) {
       super();
       __privateAdd(this, _WebTransport_instances);
-      this.ble = ble;
+      this.find = find;
       this.links = /* @__PURE__ */ new Map();
       this.n = 0;
+    }
+    // Relu à chaque fois : dans Safari, une extension peut ajouter le Bluetooth après le chargement de la page.
+    get ble() {
+      return this.find();
     }
     async start() {
       let ok = false;
@@ -6979,6 +6994,7 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
       }
       this.manual = ok;
       this.emit("state", { state: ok ? "on" : this.ble ? "weboff" : "web" });
+      if (!this.ble) __privateMethod(this, _WebTransport_instances, watch_fn).call(this);
     }
     async stop() {
       for (const l of [...this.links.values()]) __privateMethod(this, _WebTransport_instances, drop_fn).call(this, l);
@@ -7022,6 +7038,18 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
     }
   };
   _WebTransport_instances = new WeakSet();
+  watch_fn = async function() {
+    if (this.watching) return;
+    this.watching = true;
+    for (const ms of [300, 700, 1500, 3e3, 6e3]) {
+      await new Promise((r) => setTimeout(r, ms));
+      if (this.ble) {
+        await this.start();
+        break;
+      }
+    }
+    this.watching = false;
+  };
   join_fn = async function(d, tries) {
     const l = { d, id: "w" + ++this.n, voice: [], jobs: [] };
     try {
@@ -7600,6 +7628,7 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
     }, ms);
   }
   function seek() {
+    if (sub === "ble" && core.state === "web" && core.transport.ble) core.state = "on";
     if (sub === "ble" && WARN[core.state]?.[1] && core.state !== "weboff") return fixRadio();
     seeking = { busy: true };
     if (sub === "net") busyFor(1900);
@@ -7683,7 +7712,8 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
     ].flat(3).filter(Boolean));
   }
   var warnNet = () => !net.up && el("div", { class: "note", role: "status" }, el("span", null, "Pas de connexion internet. Tes messages partiront d\xE8s qu\u2019elle revient."));
-  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Blink n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."], web: ["Ce navigateur n\u2019a pas le Bluetooth. Utilise Chrome ou Edge (Bluefy sur iPhone), ou installe l\u2019appli."], weboff: ["Allume le Bluetooth de cet appareil.", "R\xE9essayer"] };
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Blink n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."], web: [IOS ? "Sur iPhone, Apple bloque le Bluetooth des sites. Une extension gratuite pour Safari le d\xE9bloque." : "Ce navigateur n\u2019a pas le Bluetooth.", "Comment faire"], weboff: ["Allume le Bluetooth de cet appareil.", "R\xE9essayer"] };
   var warn = () => {
     const w = WARN[core.state];
     return w && el("div", { class: "note", role: "status" }, el("span", null, w[0]), w[1] && el("button", { onclick: fixRadio }, w[1]));
@@ -8334,8 +8364,31 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
       refresh();
     }
   }
+  function bluetoothHelp() {
+    const link = (href, t) => el("a", { class: "btn", href, target: "_blank", rel: "noopener" }, t), close = () => {
+      over.remove();
+      closers.delete(close);
+    };
+    const steps = IOS ? ["Installe beacio, gratuite sur l\u2019App Store (iOS 18 ou plus). Elle n\u2019est pas faite par Blink.", "Ouvre Blink dans Safari, pas dans une autre appli.", "Touche le bouton \xE0 gauche de la barre d\u2019adresse, puis \xAB G\xE9rer les extensions \xBB, et active beacio.", "Touche \xE0 nouveau ce bouton, puis beacio, et autorise ce site. Pas besoin d\u2019autoriser tous les sites.", "Reviens ici et touche le bouton de recherche."] : ["Ouvre Blink dans Chrome ou Edge, sur Android, Windows ou Mac.", "Allume le Bluetooth de l\u2019appareil.", "Touche le bouton de recherche."];
+    const over = el("div", { class: "over", onclick: (e) => e.target === over && close() }, el(
+      "div",
+      { class: "sheet help", role: "dialog", "aria-label": "Activer le Bluetooth" },
+      el("p", { style: "font-size:21px;font-weight:700" }, IOS ? "Le Bluetooth dans Safari" : "Le Bluetooth sur ce site"),
+      el("ol", null, steps.map((t) => el("li", null, t))),
+      el("p", { class: "dim" }, "L\u2019autre personne doit avoir l\u2019appli Blink install\xE9e et ouverte : un site ne peut pas se rendre visible. Sinon, l\u2019onglet Normal marche partout."),
+      IOS && link("https://apps.apple.com/app/id6761301368", "Voir beacio sur l\u2019App Store"),
+      IOS && window.top !== window && link(SITE, "Ouvrir Blink seul dans Safari"),
+      el("button", { onclick: close }, "Fermer")
+    ));
+    closers.add(close);
+    document.body.append(over);
+  }
   async function fixRadio() {
     if (core.state === "off") return core.transport.enable?.().catch((e) => toast(e.message));
+    if (core.state === "web") {
+      await core.transport.start();
+      return core.state === "web" && bluetoothHelp();
+    }
     if (core.state === "weboff") return core.transport.start();
     if (core.state === "denied") {
       await startRadio();

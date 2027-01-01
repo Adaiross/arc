@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arc</title>
-<meta name="claude:search" content="Écran d’accueil d’applis façon console de salon, en perspective : les applis forment un anneau de grandes cartes autour de la personne, qui le fait tourner en glissant. Une appli touchée s’étire jusqu’à remplir l’écran ; cinq sont intégrées : des recommandations de films, une liste d’envies avec les prix, l’apprentissage de cinq langues, un studio de création de jeux vidéo et la démo d’une messagerie Bluetooth. Fond noir, musique d’ambiance et sons d’interface.">
+<meta name="claude:search" content="Écran d’accueil d’applis façon console de salon, en perspective : les applis forment un anneau de grandes cartes autour de la personne, qui le fait tourner en glissant. Une appli touchée s’étire jusqu’à remplir l’écran ; cinq sont intégrées : des recommandations de films, une liste d’envies avec les prix, l’apprentissage de cinq langues, un studio de création de jeux vidéo et l’aperçu d’une messagerie Bluetooth. Fond noir, musique d’ambiance et sons d’interface.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -93,7 +93,7 @@ const APPS=[
 ,
 ["Parlotte","#2f6fe0","#143c9c",`<path d="M8 10h32a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H24l-9 8v-8H8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" transform="translate(3 0)" ${L}/><path d="M51 24a5 5 0 0 1 4 5v12a5 5 0 0 1-5 5h-2v7l-8-7H30" ${L}/><path d="M27 15c1 5 3 7 8 7.500-5 .5-7 2.500-8 7.500-1-5-3-7-8-7.500 5-.5 7-2.500 8-7.500z" ${F}/>`],
 ["Bricojeu","#19b39c","#0a5a55",`<path d="M18 23h24a12 12 0 0 1 11.800 10l1.700 10a6.500 6.500 0 0 1-11.500 5l-4-5H20l-4 5a6.500 6.500 0 0 1-11.500-5l1.700-10A12 12 0 0 1 18 23z" ${L}/><path d="M19 28.500v9M14.500 33h9" ${L}/><circle cx="38" cy="35.500" r="2.800" ${F}/><circle cx="44" cy="30.500" r="2.800" ${F}/><path d="M30 5c1 5 3 7 8 7.500-5 .5-7 2.500-8 7.500-1-5-3-7-8-7.500 5-.5 7-2.500 8-7.500z" ${F}/>`],
-["Portée","#f2542d","#9c2f14",`<path d="M7 31a25 25 0 0 1 46 0M17 37a14.500 14.500 0 0 1 26 0" ${L}/><circle cx="30" cy="46" r="6" ${F}/>`]
+["Portée","#1b8fe8","#0b3fae",`<path d="M7 31a25 25 0 0 1 46 0M17 37a14.500 14.500 0 0 1 26 0" ${L}/><circle cx="30" cy="46" r="6" ${F}/>`]
 ].map(([n,a,b,ic])=>({n,c:[a,b],ic,url:'',rgb:[a,b].map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)))}));
 const $=s=>document.querySelector(s),N=APPS.length,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,mod=i=>((i%N)+N)%N;
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};

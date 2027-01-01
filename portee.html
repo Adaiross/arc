@@ -1,102 +1,137 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Portée, messagerie Bluetooth</title>
-<meta name="claude:search" content="Démo interactive de Portée, une messagerie de proximité par Bluetooth, sans internet. On écrit à trois contacts simulés, on envoie des photos, on crée des groupes et on éloigne un contact pour voir un message attendre. Interface mobile orange et prune avec un radar des personnes à portée. Appli de chat, messagerie hors ligne.">
+<meta name="claude:search" content="Aperçu de Portée, une messagerie de proximité par Bluetooth, sans internet : quatre onglets pour les messages, les stories de 24 h, les appels et les réglages, avec photo de profil et couleur de l’appli au choix. Interface mobile bleue. Dans un navigateur, l’appli s’ouvre sans Bluetooth et ne trouve personne ; il faut l’appli installée. Appli de chat, messagerie hors ligne.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>@font-face{font-family:Figtree;src:url(data:font/woff2;base64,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) format("woff2");font-weight:300 900;font-display:block}
-:root{color-scheme:light dark;
---field:light-dark(#f2542d,#9c2f14);--on:light-dark(#2a1030,#fff1ea);--ring:light-dark(#ff8a63,#bd4a29);
---bg:light-dark(#fff,#170f1d);--ink:light-dark(#2a1030,#f6edf7);--soft:light-dark(#6d5a74,#b9a6bf);--line:light-dark(#ece5ee,#32263a);
---mine:light-dark(#3a1b47,#5b2f6e);--theirs:light-dark(#f3edf4,#2a1f32);--sun:#ffc93c;--danger:light-dark(#b3261e,#ff9d94);
+/* --a1 / --a2 (couleur choisie) et --tint sont posées par app.js. Pas de light-dark() : les iPhone avant iOS 17.5 ne le connaissent pas. */
+:root{color-scheme:light;--a1:#1757dd;--a2:#1a7be0;--tint:#1757dd;--wash:23,87,221;
+--bg:#fff;--ink:#0d1b33;--soft:#56647d;--line:#dfe7f3;--fill:#eef4fc;--theirs:#fff;--chat:#e8f0fb;--glass:rgba(255,255,255,.78);--edge:rgba(255,255,255,.9);--danger:#b3261e;
 --top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--bot:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.dark{color-scheme:dark;--bg:#0b1322;--ink:#eef4ff;--soft:#9aabc6;--line:#22304a;--fill:#172238;--theirs:#1e2b45;--chat:#0e182a;--glass:rgba(28,41,66,.78);--edge:rgba(255,255,255,.1);--danger:#ff9d94}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-h1,h2,p{margin:0}
-svg{display:block}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+h1,h2,p{margin:0}svg{display:block}[hidden]{display:none!important}
 #app{position:fixed;inset:0 0 auto;height:var(--vh,100%);max-width:640px;margin:auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 .ico{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
-.av{border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;color:#2a1030;width:48px;height:48px;font-size:19px;position:relative}
-.av.on::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:var(--sun);border:2.5px solid var(--bg)}
-.btn{min-height:50px;padding:0 22px;border-radius:25px;background:var(--mine);color:#fff;font-weight:650}
-.btn.alt{background:var(--theirs);color:var(--ink)}.btn.bad{background:none;color:var(--danger)}.btn:disabled{opacity:.45}
+.av{border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;color:#12233f;width:54px;height:54px;font-size:21px;position:relative}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av.on::after{content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;border-radius:50%;background:#2fbf71;border:3px solid var(--bg)}
+.btn{min-height:52px;padding:0 24px;border-radius:26px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:650;display:flex;align-items:center;justify-content:center;gap:9px}
+.btn.alt{background:var(--fill);color:var(--ink)}.btn.bad{background:none;color:var(--danger)}.btn:disabled{opacity:.45}
 
-/* Accueil */
-.home{flex:1;overflow-y:auto;padding-bottom:calc(96px + var(--bot))}
-.field{background:var(--field);color:var(--on);position:relative;overflow:hidden;height:calc(318px + var(--top));padding-top:var(--top)}
-.field header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 20px;position:relative;z-index:2}
-.field h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
-.field .say{padding:2px 20px 0;position:relative;z-index:2;font-weight:500;max-width:34ch}
-.radar{position:absolute;left:0;right:0;bottom:0;height:200px}
-.radar i{position:absolute;left:50%;bottom:0;border:2px solid var(--ring);border-radius:50%;translate:-50% 50%;aspect-ratio:1}
-.radar i.pulse{border-color:var(--sun);width:440px;animation:pulse 3.6s ease-out infinite}
-@keyframes pulse{from{scale:.15;opacity:.9}to{scale:1;opacity:0}}
-.radar .me{position:absolute;left:50%;bottom:10px;translate:-50%;border:3px solid var(--on)}
-.peer{position:absolute;translate:-50% 50%;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:650;width:84px}
-.peer .av{box-shadow:0 3px 0 rgb(42 16 48/.28)}
-.peer span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.warn{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--sun);color:#2a1030;font-weight:550}
-.warn button{background:#2a1030;color:#fff;min-height:44px;padding:0 16px;border-radius:22px;font-weight:650;flex:none}
-.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 20px;min-height:72px}
-.row:active{background:var(--theirs)}
-.row .mid{flex:1}.row b{display:block;font-weight:650;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .sub{color:var(--soft);display:flex;gap:5px;align-items:center;font-size:15px}.row .sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .end{display:grid;justify-items:end;gap:5px;color:var(--soft);font-size:13px}
-.badge{background:var(--sun);color:#2a1030;border-radius:11px;min-width:22px;height:22px;padding:0 7px;display:grid;place-items:center;font-weight:700}
-.empty{padding:34px 28px;color:var(--soft);text-align:center}
-.fab{position:absolute;right:18px;bottom:calc(18px + var(--bot));display:flex;gap:9px;align-items:center;z-index:3;box-shadow:0 4px 14px rgb(42 16 48/.3)}
-.demo{margin:14px 20px 0;padding:14px 16px;border-radius:16px;background:var(--theirs);font-size:14px;color:var(--soft)}
-.demo button{display:block;margin-top:6px;min-height:44px;color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-align:left}
+/* En-tête coloré, feuille arrondie par-dessus */
+.top{background:linear-gradient(140deg,var(--a1),var(--a2));color:#fff;padding:calc(10px + var(--top)) 20px 44px;position:relative;overflow:hidden;flex:none}
+.top::before,.top::after{content:"";position:absolute;border:26px solid rgba(255,255,255,.09);border-radius:50%;width:210px;height:210px;right:-64px;top:-84px}
+.top::after{width:360px;height:360px;right:-139px;top:-159px}
+.top>*{position:relative;z-index:1}
+.top header{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.top h1{font-size:33px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.top .ico{background:rgba(255,255,255,.2)}
+.near{display:flex;gap:14px;overflow-x:auto;margin:10px -20px 0;padding:6px 20px 0;scrollbar-width:none}.near::-webkit-scrollbar{display:none}
+.near button,.near div{display:grid;justify-items:center;gap:5px;width:66px;flex:none;font-size:14px;font-weight:600}
+.near span:last-child{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near .av{box-shadow:0 0 0 3px var(--a1),0 0 0 5px #fff}
+.scan{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;position:relative}
+.scan.go::before,.scan.go::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ping 2.6s ease-out infinite}.scan.go::after{animation-delay:1.3s}
+@keyframes ping{from{transform:scale(.55);opacity:.8}to{transform:scale(1.25);opacity:0}}
+.nobody{align-self:center;font-size:15px;line-height:1.35;max-width:25ch;width:auto!important;display:block!important;font-weight:500!important}
+.body{flex:1;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2;padding:14px 0 calc(112px + var(--bot))}
+.find{margin:4px 20px 8px;display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:22px;height:44px;padding:0 14px;color:var(--soft)}
+.find input{border:0;background:none;flex:1;height:100%;outline:0;color:var(--ink)}.find:focus-within{box-shadow:0 0 0 2px var(--tint)}
+.note{margin:6px 20px 10px;padding:13px 16px;border-radius:18px;background:rgba(var(--wash),.11);font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.note button{background:var(--a1);color:#fff;min-height:44px;padding:0 16px;border-radius:22px;font-weight:650;flex:none}
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 20px;min-height:74px}
+button.row:active{background:var(--fill)}
+.mid{flex:1}.row b{display:block;font-weight:650;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--soft);display:flex;gap:5px;align-items:center;font-size:15px}.sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sub .read{color:var(--tint)}.sub.miss{color:var(--danger)}
+.end{display:grid;justify-items:end;gap:5px;color:var(--soft);font-size:13px}
+.badge{background:var(--a1);color:#fff;border-radius:11px;min-width:22px;height:22px;padding:0 7px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.h{font-size:15px;font-weight:650;color:var(--soft);padding:14px 20px 4px}
+.empty{padding:34px 32px 20px;text-align:center;color:var(--soft)}.empty b{display:block;color:var(--ink);font-size:20px;font-weight:700;margin:16px 0 4px}
+.empty .art{width:112px;height:112px;margin:auto;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--a1),var(--a2));box-shadow:0 0 0 14px rgba(var(--wash),.13),0 0 0 30px rgba(var(--wash),.06)}
+.empty .btn{margin:20px auto 0}
+.tabs{position:absolute;left:14px;right:14px;bottom:calc(12px + var(--bot));z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid var(--edge);box-shadow:0 8px 28px rgba(10,30,70,.18)}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:2px;height:54px;border-radius:27px;font-size:13px;font-weight:600;color:var(--soft);position:relative}
+.tabs [aria-selected=true]{background:rgba(var(--wash),.15);color:var(--tint)}
+.tabs .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;font-size:12px}
+
+/* Stories */
+.ring{border-radius:50%;padding:3px;background:var(--line);flex:none}.ring.new{background:linear-gradient(135deg,var(--a1),var(--a2))}.ring .av{border:3px solid var(--bg);width:60px;height:60px}
+.plus{position:relative}.plus i{position:absolute;right:-1px;bottom:-1px;width:24px;height:24px;border-radius:50%;background:var(--a1);color:#fff;border:3px solid var(--bg);display:grid;place-items:center}
+.full{position:fixed;inset:0;z-index:20;color:#fff;display:flex;flex-direction:column;background:#0a1020}
+.full .hd{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;position:relative;z-index:2}.full .hd .mid{line-height:1.2}.full .hd small{opacity:.85;font-size:14px}
+.bars{display:flex;gap:4px;padding:calc(10px + var(--top)) 12px 0;position:relative;z-index:2}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.bars i::before{content:"";display:block;height:100%;width:0;background:#fff}.bars .d::before{width:100%}.bars .n::before{animation:fill var(--t,6s) linear forwards}.paused .bars .n::before{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.stage{flex:1;display:grid;place-items:center;position:relative;overflow:hidden}.stage img{max-width:100%;max-height:100%;position:absolute;inset:0;margin:auto}
+.stage .big{font-size:clamp(24px,8vw,36px);line-height:1.22;font-weight:700;text-align:center;padding:24px;overflow-wrap:anywhere;white-space:pre-wrap}
+.stage .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;text-align:center;font-size:17px;background:linear-gradient(transparent,rgba(0,0,0,.72));white-space:pre-wrap;overflow-wrap:anywhere}
+.stage>button{position:absolute;top:0;bottom:0;width:34%;left:0;z-index:2}.stage>button+button{left:34%;width:66%}
+.ft{padding:10px 14px calc(14px + var(--bot));display:flex;gap:8px;align-items:center;position:relative;z-index:3}
+.ft input{flex:1;height:48px;border-radius:24px;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.22);padding:0 18px;color:#fff}.ft input::placeholder,.full textarea::placeholder{color:rgba(255,255,255,.8)}
+.ft .ico{background:#fff;color:#0d1b33;width:48px;height:48px}.ft>button:not(.ico){flex:1;min-height:48px;font-weight:650;display:flex;gap:8px;align-items:center;justify-content:center}
+.full textarea{width:100%;border:0;background:none;outline:0;resize:none;text-align:center;color:#fff;font-size:clamp(24px,8vw,34px);line-height:1.22;font-weight:700;padding:0 24px;height:60%}
+
+/* Appels */
+.call{background:linear-gradient(165deg,var(--a1),var(--a2));align-items:center;text-align:center;padding:calc(64px + var(--top)) 24px calc(44px + var(--bot))}
+.call h1{font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}.call p{font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+.halo{margin:auto;position:relative;display:grid;place-items:center}.halo .av{width:150px;height:150px;font-size:60px;box-shadow:0 0 0 6px rgba(255,255,255,.9)}
+.halo::before,.halo::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.2);animation:halo 2.8s ease-out infinite}.halo::after{animation-delay:1.4s}@keyframes halo{from{transform:scale(1);opacity:1}to{transform:scale(2.1);opacity:0}}
+.acts{display:flex;gap:44px;justify-content:center}.acts div{display:grid;justify-items:center;gap:8px;font-weight:600;font-size:15px}
+.acts button{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24)}.acts .no{background:#fff;color:#b3261e}.acts .yes{background:#1c8a4e}.acts [aria-pressed=true]{background:#fff;color:#0d1b33}
 
 /* Discussion */
-.bar{display:flex;align-items:center;gap:8px;padding:calc(6px + var(--top)) 8px 6px 4px;background:var(--field);color:var(--on);flex:none}
-.bar .who{flex:1;display:flex;gap:10px;align-items:center;text-align:left;min-height:48px}
-.bar .av{width:42px;height:42px;font-size:17px}.bar .av.on::after{border-color:var(--field)}
+.bar{display:flex;align-items:center;gap:6px;padding:calc(6px + var(--top)) 8px 8px 4px;background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;flex:none}
+.bar .who{flex:1;display:flex;gap:11px;align-items:center;text-align:left;min-height:48px}
+.bar .av{width:42px;height:42px;font-size:17px}.bar .av.on::after{width:13px;height:13px;border:2.5px solid var(--a1)}
 .bar b{display:block;font-weight:700;font-size:18px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar small{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.log{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:3px}
-.day,.note{align-self:center;color:var(--soft);font-size:13.5px;padding:10px 20px 6px;text-align:center}
-.msg{align-self:flex-start;max-width:82%;background:var(--theirs);border-radius:18px;padding:8px 12px 6px;position:relative;text-align:left;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-.msg.me{align-self:flex-end;background:var(--mine);color:#fff}
-.msg.first{margin-top:7px}.msg.first:not(.me){border-top-left-radius:5px}.msg.me.first{border-top-right-radius:5px}
-.msg .txt{white-space:pre-wrap}.msg .name{font-weight:700;font-size:14px;margin-bottom:1px}
-.meta{display:flex;gap:4px;justify-content:flex-end;align-items:center;font-size:12.5px;opacity:.85;margin-top:1px}
-.meta .read{color:var(--sun)}
-.msg.pic{padding:4px 4px 6px}.msg.pic img{display:block;border-radius:15px;width:100%;height:100%;object-fit:cover;background:var(--line)}
-.msg.pic .ph{width:min(260px,66vw);border-radius:15px;overflow:hidden;display:block}.msg.pic .meta,.msg.pic .name{padding:2px 8px 0}.msg.pic .txt{padding:5px 8px 0}
-.prog{height:4px;border-radius:2px;background:rgb(255 255 255/.25);margin:6px 8px 2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sun)}
-.vox{display:flex;align-items:center;gap:8px;width:min(270px,68vw)}
-.vox .play{background:var(--sun);color:#2a1030;width:44px;height:44px}
+.log{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:3px;background:radial-gradient(circle at 100% 0,transparent 78px,rgba(var(--wash),.055) 79px 96px,transparent 97px 140px,rgba(var(--wash),.055) 141px 158px,transparent 159px) 0 0/220px 220px,var(--chat)}
+.day,.sys{align-self:center;color:var(--soft);font-size:13.5px;padding:4px 14px;margin:8px 0 5px;text-align:center;background:var(--bg);border-radius:14px}
+.msg{align-self:flex-start;max-width:82%;background:var(--theirs);border-radius:20px;padding:8px 13px 6px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;box-shadow:0 1px 2px rgba(10,30,70,.08)}
+.msg.me{align-self:flex-end;background:var(--a1);color:#fff}
+.msg.first{margin-top:7px}.msg.first:not(.me){border-top-left-radius:6px}.msg.me.first{border-top-right-radius:6px}
+.txt{white-space:pre-wrap}.name{font-weight:700;font-size:14px;color:var(--tint)}
+.re{display:block;border-left:3px solid currentColor;padding:2px 9px;margin-bottom:4px;font-size:14px;opacity:.85}
+.meta{display:flex;gap:4px;justify-content:flex-end;align-items:center;font-size:12.5px;opacity:.9;margin-top:1px}
+.meta .read{color:#9ff0ff}
+.msg.pic{padding:4px 4px 6px}.pic img{display:block;border-radius:16px;width:100%;height:100%;object-fit:cover;background:var(--line)}
+.ph{width:min(260px,66vw);border-radius:16px;overflow:hidden;display:block}.pic .meta,.pic .name{padding:2px 9px 0}.pic .txt{padding:5px 9px 0}
+.prog{height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:6px 8px 2px;overflow:hidden}.prog i{display:block;height:100%;background:#fff}
+.vox{display:flex;align-items:center;gap:9px;width:min(270px,68vw)}.vox .play{background:var(--a1);color:#fff}.me .vox .play{background:#fff;color:var(--a1)}
 .wave{flex:1;height:32px;display:flex;align-items:center;gap:1.5px}.wave i{flex:1;border-radius:2px;background:currentColor;opacity:.38;min-height:3px}.wave i.p{opacity:1}
-.compose{display:flex;gap:4px;align-items:flex-end;padding:8px 8px calc(8px + var(--bot));border-top:1px solid var(--line);flex:none}
-.compose textarea{flex:1;resize:none;border:0;border-radius:22px;background:var(--theirs);padding:11px 16px;max-height:124px;line-height:22px;height:44px;outline-offset:0}
-.compose .go{background:var(--mine);color:#fff}
-.compose .time{flex:1;height:44px;display:flex;align-items:center;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}
-.compose .time i{width:13px;height:13px;border-radius:50%;background:var(--field)}
-.gone{padding:16px 20px calc(16px + var(--bot));text-align:center;color:var(--soft);border-top:1px solid var(--line)}
+.compose{display:flex;gap:6px;align-items:flex-end;padding:8px 8px calc(8px + var(--bot));background:var(--bg);flex:none}
+.compose textarea{flex:1;resize:none;border:0;border-radius:22px;background:var(--fill);padding:11px 16px;max-height:124px;line-height:22px;height:44px;outline:0}.compose textarea:focus{box-shadow:0 0 0 2px var(--tint)}
+.compose .go{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.time{flex:1;height:44px;display:flex;align-items:center;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}.time i{width:13px;height:13px;border-radius:50%;background:#e0352b;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.25}}
+.gone{padding:16px 20px calc(16px + var(--bot));text-align:center;color:var(--soft)}
 
-/* Feuilles, création */
-.page{flex:1;overflow-y:auto;padding:20px 20px calc(24px + var(--bot))}
-.page h2{font-size:18px;margin:24px 0 6px}.page .row{padding-inline:0}
-label{display:block;font-weight:650;margin-bottom:6px}
-.in{width:100%;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px}
-.cols{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.cols button{width:44px;height:44px;border-radius:50%;border:4px solid transparent;background-clip:padding-box}.cols [aria-pressed=true]{border-color:var(--ink)}
-.stack{display:grid;gap:10px;margin-top:22px}
-.code{font-size:25px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:6px 0;line-height:1.35}
-.dim{color:var(--soft);font-size:15px}
-.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;color:transparent;flex:none}[aria-checked=true] .tick{background:var(--sun);border-color:var(--sun);color:#2a1030}
-.hi{flex:1;overflow-y:auto;background:var(--field);color:var(--on);padding:calc(44px + var(--top)) 24px calc(24px + var(--bot));display:flex;flex-direction:column}
-.hi h1{font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}.hi .lead{font-size:18px;max-width:30ch;margin-bottom:28px}
-.hi .in{border-color:transparent;color:var(--ink)}.hi .btn{margin-top:auto}.hi .cols [aria-pressed=true]{border-color:var(--on)}
-.over{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:rgb(20 8 24/.55)}
-.sheet{background:var(--bg);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:10px 20px calc(16px + var(--bot))}
-.sheet p{padding:12px 0 6px;font-weight:600}.sheet button{width:100%;min-height:52px;text-align:left;font-weight:600}.sheet .bad{color:var(--danger)}
-.view{position:fixed;inset:0;z-index:9;background:#120817;display:grid;place-items:center}.view img{max-width:100%;max-height:100%}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(90px + var(--bot));z-index:12;margin:auto;width:fit-content;max-width:520px;background:#2a1030;color:#fff;padding:12px 18px;border-radius:16px;font-weight:550;border:1px solid #6b4a75}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.radar i.pulse{opacity:0}}
+/* Réglages, pages, accueil */
+.page{flex:1;overflow-y:auto;padding:20px 20px calc(24px + var(--bot))}.page .row{padding-inline:0}.page h2,.body h2{font-size:18px;margin:26px 0 8px}
+.set{padding:6px 20px 0}.hero{display:grid;justify-items:center;gap:8px;text-align:center}.hero .av{width:118px;height:118px;font-size:46px}
+.cam{position:relative}.cam i{position:absolute;right:2px;bottom:2px;width:38px;height:38px;border-radius:50%;background:var(--a1);color:#fff;display:grid;place-items:center;border:3px solid var(--bg)}
+label,.lab{display:block;font-weight:650;margin-bottom:7px}
+.in{width:100%;height:52px;border-radius:16px;border:2px solid transparent;background:var(--fill);padding:0 16px;outline:0}.in:focus{border-color:var(--tint)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cols button{height:58px;border-radius:18px;color:#fff;display:grid;place-items:center}.cols svg{opacity:0}.cols [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}.cols [aria-pressed=true] svg{opacity:1}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--fill);border-radius:18px;padding:4px}.seg button{height:44px;border-radius:14px;font-weight:600;color:var(--soft)}.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(10,30,70,.16)}
+.stack{display:grid;gap:10px;margin-top:24px}.dim{color:var(--soft);font-size:15px}
+.code{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0;line-height:1.35}
+.duo{display:flex;gap:10px;margin-top:18px}.duo .btn{flex:1}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;color:transparent;flex:none}[aria-checked=true] .tick{background:var(--a1);border-color:var(--a1);color:#fff}
+.hi{flex:1;overflow-y:auto;display:flex;flex-direction:column}.hi .top{padding-bottom:58px}.hi .top h1{font-size:46px;margin:22px 0 10px}.hi .top p{font-size:18px;max-width:29ch}
+.hi .sheetin{flex:1;background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;z-index:2;position:relative;padding:24px 20px calc(24px + var(--bot));display:flex;flex-direction:column;gap:20px}.hi .btn{margin-top:auto;flex:none}
+.over{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,32,.5)}
+.sheet{background:var(--bg);width:100%;max-width:640px;border-radius:28px 28px 0 0;padding:12px 20px calc(16px + var(--bot));max-height:80%;overflow-y:auto}
+.sheet p{padding:12px 0 6px;font-weight:600}.sheet button{width:100%;min-height:54px;text-align:left;font-weight:600;display:flex;gap:12px;align-items:center}.sheet .bad{color:var(--danger)}
+.view{position:fixed;inset:0;z-index:30;background:#0a1020;display:grid;place-items:center}.view img{max-width:100%;max-height:100%}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(100px + var(--bot));z-index:40;margin:auto;width:fit-content;max-width:520px;background:#14223c;color:#fff;padding:12px 18px;border-radius:18px;font-weight:550;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}.bars .n::before{animation-duration:var(--t,6s)!important}.halo::before,.halo::after,.scan::before,.scan::after{opacity:0;animation:none!important}}
+.halo .av{z-index:1}.empty .art{margin:24px auto 42px}.find input{font-weight:400}
+.in:focus-visible,.find input:focus-visible,.compose textarea:focus-visible,.full textarea:focus-visible{outline:0}
+.acts .no{background:#d92d2d;color:#fff}.acts .no svg{transform:rotate(135deg)}
 </style></head><body><div id="app"></div><script>(() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -268,15 +303,15 @@ label{display:block;font-weight:650;margin-bottom:6px}
           const addListener = createPluginMethodWrapper("addListener");
           const removeListener = createPluginMethodWrapper("removeListener");
           const addListenerNative = (eventName, callback) => {
-            const call = addListener({ eventName }, callback).then((callbackId) => callbackId);
+            const call2 = addListener({ eventName }, callback).then((callbackId) => callbackId);
             const remove = async () => {
-              const callbackId = await call;
+              const callbackId = await call2;
               await removeListener({
                 eventName,
                 callbackId
               });
             };
-            const p = new Promise((resolve) => call.then(() => resolve({ remove })));
+            const p = new Promise((resolve) => call2.then(() => resolve({ remove })));
             p.remove = async () => {
               console.warn(`Using addListener() without 'await' is deprecated.`);
               await remove();
@@ -725,7 +760,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   // node_modules/tweetnacl/nacl-fast.js
   var require_nacl_fast = __commonJS({
     "node_modules/tweetnacl/nacl-fast.js"(exports, module) {
-      (function(nacl2) {
+      (function(nacl4) {
         "use strict";
         var gf = function(init) {
           var i, r = new Float64Array(16);
@@ -2684,7 +2719,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
           return n;
         }
         var crypto_secretbox_KEYBYTES = 32, crypto_secretbox_NONCEBYTES = 24, crypto_secretbox_ZEROBYTES = 32, crypto_secretbox_BOXZEROBYTES = 16, crypto_scalarmult_BYTES = 32, crypto_scalarmult_SCALARBYTES = 32, crypto_box_PUBLICKEYBYTES = 32, crypto_box_SECRETKEYBYTES = 32, crypto_box_BEFORENMBYTES = 32, crypto_box_NONCEBYTES = crypto_secretbox_NONCEBYTES, crypto_box_ZEROBYTES = crypto_secretbox_ZEROBYTES, crypto_box_BOXZEROBYTES = crypto_secretbox_BOXZEROBYTES, crypto_sign_BYTES = 64, crypto_sign_PUBLICKEYBYTES = 32, crypto_sign_SECRETKEYBYTES = 64, crypto_sign_SEEDBYTES = 32, crypto_hash_BYTES = 64;
-        nacl2.lowlevel = {
+        nacl4.lowlevel = {
           crypto_core_hsalsa20,
           crypto_stream_xor,
           crypto_stream,
@@ -2757,12 +2792,12 @@ label{display:block;font-weight:650;margin-bottom:6px}
         function cleanup(arr) {
           for (var i = 0; i < arr.length; i++) arr[i] = 0;
         }
-        nacl2.randomBytes = function(n) {
+        nacl4.randomBytes = function(n) {
           var b = new Uint8Array(n);
           randombytes(b, n);
           return b;
         };
-        nacl2.secretbox = function(msg, nonce, key) {
+        nacl4.secretbox = function(msg, nonce, key) {
           checkArrayTypes(msg, nonce, key);
           checkLengths(key, nonce);
           var m = new Uint8Array(crypto_secretbox_ZEROBYTES + msg.length);
@@ -2771,7 +2806,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
           crypto_secretbox(c, m, m.length, nonce, key);
           return c.subarray(crypto_secretbox_BOXZEROBYTES);
         };
-        nacl2.secretbox.open = function(box, nonce, key) {
+        nacl4.secretbox.open = function(box, nonce, key) {
           checkArrayTypes(box, nonce, key);
           checkLengths(key, nonce);
           var c = new Uint8Array(crypto_secretbox_BOXZEROBYTES + box.length);
@@ -2781,10 +2816,10 @@ label{display:block;font-weight:650;margin-bottom:6px}
           if (crypto_secretbox_open(m, c, c.length, nonce, key) !== 0) return null;
           return m.subarray(crypto_secretbox_ZEROBYTES);
         };
-        nacl2.secretbox.keyLength = crypto_secretbox_KEYBYTES;
-        nacl2.secretbox.nonceLength = crypto_secretbox_NONCEBYTES;
-        nacl2.secretbox.overheadLength = crypto_secretbox_BOXZEROBYTES;
-        nacl2.scalarMult = function(n, p) {
+        nacl4.secretbox.keyLength = crypto_secretbox_KEYBYTES;
+        nacl4.secretbox.nonceLength = crypto_secretbox_NONCEBYTES;
+        nacl4.secretbox.overheadLength = crypto_secretbox_BOXZEROBYTES;
+        nacl4.scalarMult = function(n, p) {
           checkArrayTypes(n, p);
           if (n.length !== crypto_scalarmult_SCALARBYTES) throw new Error("bad n size");
           if (p.length !== crypto_scalarmult_BYTES) throw new Error("bad p size");
@@ -2792,39 +2827,39 @@ label{display:block;font-weight:650;margin-bottom:6px}
           crypto_scalarmult(q, n, p);
           return q;
         };
-        nacl2.scalarMult.base = function(n) {
+        nacl4.scalarMult.base = function(n) {
           checkArrayTypes(n);
           if (n.length !== crypto_scalarmult_SCALARBYTES) throw new Error("bad n size");
           var q = new Uint8Array(crypto_scalarmult_BYTES);
           crypto_scalarmult_base(q, n);
           return q;
         };
-        nacl2.scalarMult.scalarLength = crypto_scalarmult_SCALARBYTES;
-        nacl2.scalarMult.groupElementLength = crypto_scalarmult_BYTES;
-        nacl2.box = function(msg, nonce, publicKey, secretKey) {
-          var k = nacl2.box.before(publicKey, secretKey);
-          return nacl2.secretbox(msg, nonce, k);
+        nacl4.scalarMult.scalarLength = crypto_scalarmult_SCALARBYTES;
+        nacl4.scalarMult.groupElementLength = crypto_scalarmult_BYTES;
+        nacl4.box = function(msg, nonce, publicKey, secretKey) {
+          var k = nacl4.box.before(publicKey, secretKey);
+          return nacl4.secretbox(msg, nonce, k);
         };
-        nacl2.box.before = function(publicKey, secretKey) {
+        nacl4.box.before = function(publicKey, secretKey) {
           checkArrayTypes(publicKey, secretKey);
           checkBoxLengths(publicKey, secretKey);
           var k = new Uint8Array(crypto_box_BEFORENMBYTES);
           crypto_box_beforenm(k, publicKey, secretKey);
           return k;
         };
-        nacl2.box.after = nacl2.secretbox;
-        nacl2.box.open = function(msg, nonce, publicKey, secretKey) {
-          var k = nacl2.box.before(publicKey, secretKey);
-          return nacl2.secretbox.open(msg, nonce, k);
+        nacl4.box.after = nacl4.secretbox;
+        nacl4.box.open = function(msg, nonce, publicKey, secretKey) {
+          var k = nacl4.box.before(publicKey, secretKey);
+          return nacl4.secretbox.open(msg, nonce, k);
         };
-        nacl2.box.open.after = nacl2.secretbox.open;
-        nacl2.box.keyPair = function() {
+        nacl4.box.open.after = nacl4.secretbox.open;
+        nacl4.box.keyPair = function() {
           var pk = new Uint8Array(crypto_box_PUBLICKEYBYTES);
           var sk = new Uint8Array(crypto_box_SECRETKEYBYTES);
           crypto_box_keypair(pk, sk);
           return { publicKey: pk, secretKey: sk };
         };
-        nacl2.box.keyPair.fromSecretKey = function(secretKey) {
+        nacl4.box.keyPair.fromSecretKey = function(secretKey) {
           checkArrayTypes(secretKey);
           if (secretKey.length !== crypto_box_SECRETKEYBYTES)
             throw new Error("bad secret key size");
@@ -2832,12 +2867,12 @@ label{display:block;font-weight:650;margin-bottom:6px}
           crypto_scalarmult_base(pk, secretKey);
           return { publicKey: pk, secretKey: new Uint8Array(secretKey) };
         };
-        nacl2.box.publicKeyLength = crypto_box_PUBLICKEYBYTES;
-        nacl2.box.secretKeyLength = crypto_box_SECRETKEYBYTES;
-        nacl2.box.sharedKeyLength = crypto_box_BEFORENMBYTES;
-        nacl2.box.nonceLength = crypto_box_NONCEBYTES;
-        nacl2.box.overheadLength = nacl2.secretbox.overheadLength;
-        nacl2.sign = function(msg, secretKey) {
+        nacl4.box.publicKeyLength = crypto_box_PUBLICKEYBYTES;
+        nacl4.box.secretKeyLength = crypto_box_SECRETKEYBYTES;
+        nacl4.box.sharedKeyLength = crypto_box_BEFORENMBYTES;
+        nacl4.box.nonceLength = crypto_box_NONCEBYTES;
+        nacl4.box.overheadLength = nacl4.secretbox.overheadLength;
+        nacl4.sign = function(msg, secretKey) {
           checkArrayTypes(msg, secretKey);
           if (secretKey.length !== crypto_sign_SECRETKEYBYTES)
             throw new Error("bad secret key size");
@@ -2845,7 +2880,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
           crypto_sign(signedMsg, msg, msg.length, secretKey);
           return signedMsg;
         };
-        nacl2.sign.open = function(signedMsg, publicKey) {
+        nacl4.sign.open = function(signedMsg, publicKey) {
           checkArrayTypes(signedMsg, publicKey);
           if (publicKey.length !== crypto_sign_PUBLICKEYBYTES)
             throw new Error("bad public key size");
@@ -2856,13 +2891,13 @@ label{display:block;font-weight:650;margin-bottom:6px}
           for (var i = 0; i < m.length; i++) m[i] = tmp[i];
           return m;
         };
-        nacl2.sign.detached = function(msg, secretKey) {
-          var signedMsg = nacl2.sign(msg, secretKey);
+        nacl4.sign.detached = function(msg, secretKey) {
+          var signedMsg = nacl4.sign(msg, secretKey);
           var sig = new Uint8Array(crypto_sign_BYTES);
           for (var i = 0; i < sig.length; i++) sig[i] = signedMsg[i];
           return sig;
         };
-        nacl2.sign.detached.verify = function(msg, sig, publicKey) {
+        nacl4.sign.detached.verify = function(msg, sig, publicKey) {
           checkArrayTypes(msg, sig, publicKey);
           if (sig.length !== crypto_sign_BYTES)
             throw new Error("bad signature size");
@@ -2875,13 +2910,13 @@ label{display:block;font-weight:650;margin-bottom:6px}
           for (i = 0; i < msg.length; i++) sm[i + crypto_sign_BYTES] = msg[i];
           return crypto_sign_open(m, sm, sm.length, publicKey) >= 0;
         };
-        nacl2.sign.keyPair = function() {
+        nacl4.sign.keyPair = function() {
           var pk = new Uint8Array(crypto_sign_PUBLICKEYBYTES);
           var sk = new Uint8Array(crypto_sign_SECRETKEYBYTES);
           crypto_sign_keypair(pk, sk);
           return { publicKey: pk, secretKey: sk };
         };
-        nacl2.sign.keyPair.fromSecretKey = function(secretKey) {
+        nacl4.sign.keyPair.fromSecretKey = function(secretKey) {
           checkArrayTypes(secretKey);
           if (secretKey.length !== crypto_sign_SECRETKEYBYTES)
             throw new Error("bad secret key size");
@@ -2889,7 +2924,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
           for (var i = 0; i < pk.length; i++) pk[i] = secretKey[32 + i];
           return { publicKey: pk, secretKey: new Uint8Array(secretKey) };
         };
-        nacl2.sign.keyPair.fromSeed = function(seed) {
+        nacl4.sign.keyPair.fromSeed = function(seed) {
           checkArrayTypes(seed);
           if (seed.length !== crypto_sign_SEEDBYTES)
             throw new Error("bad seed size");
@@ -2899,31 +2934,31 @@ label{display:block;font-weight:650;margin-bottom:6px}
           crypto_sign_keypair(pk, sk, true);
           return { publicKey: pk, secretKey: sk };
         };
-        nacl2.sign.publicKeyLength = crypto_sign_PUBLICKEYBYTES;
-        nacl2.sign.secretKeyLength = crypto_sign_SECRETKEYBYTES;
-        nacl2.sign.seedLength = crypto_sign_SEEDBYTES;
-        nacl2.sign.signatureLength = crypto_sign_BYTES;
-        nacl2.hash = function(msg) {
+        nacl4.sign.publicKeyLength = crypto_sign_PUBLICKEYBYTES;
+        nacl4.sign.secretKeyLength = crypto_sign_SECRETKEYBYTES;
+        nacl4.sign.seedLength = crypto_sign_SEEDBYTES;
+        nacl4.sign.signatureLength = crypto_sign_BYTES;
+        nacl4.hash = function(msg) {
           checkArrayTypes(msg);
           var h = new Uint8Array(crypto_hash_BYTES);
           crypto_hash(h, msg, msg.length);
           return h;
         };
-        nacl2.hash.hashLength = crypto_hash_BYTES;
-        nacl2.verify = function(x, y) {
+        nacl4.hash.hashLength = crypto_hash_BYTES;
+        nacl4.verify = function(x, y) {
           checkArrayTypes(x, y);
           if (x.length === 0 || y.length === 0) return false;
           if (x.length !== y.length) return false;
           return vn(x, 0, y, 0, x.length) === 0 ? true : false;
         };
-        nacl2.setPRNG = function(fn) {
+        nacl4.setPRNG = function(fn) {
           randombytes = fn;
         };
         (function() {
           var crypto2 = typeof self !== "undefined" ? self.crypto || self.msCrypto : null;
           if (crypto2 && crypto2.getRandomValues) {
             var QUOTA = 65536;
-            nacl2.setPRNG(function(x, n) {
+            nacl4.setPRNG(function(x, n) {
               var i, v = new Uint8Array(n);
               for (i = 0; i < n; i += QUOTA) {
                 crypto2.getRandomValues(v.subarray(i, i + Math.min(n - i, QUOTA)));
@@ -2934,7 +2969,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
           } else if (typeof __require !== "undefined") {
             crypto2 = require_crypto();
             if (crypto2 && crypto2.randomBytes) {
-              nacl2.setPRNG(function(x, n) {
+              nacl4.setPRNG(function(x, n) {
                 var i, v = crypto2.randomBytes(n);
                 for (i = 0; i < n; i++) x[i] = v[i];
                 cleanup(v);
@@ -3004,6 +3039,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   var HEAD = 6;
   var MAX_FRAME = 2e6;
   var MAX_PARTIAL = 8;
+  var isVoice = (p) => p.length > 2 && p[0] === 255 && p[1] === 255;
   var Link = class {
     constructor(id, mtu, sendPacket, onFrame) {
       this.id = id;
@@ -3016,13 +3052,19 @@ label{display:block;font-weight:650;margin-bottom:6px}
       this.partial = /* @__PURE__ */ new Map();
       this.pumping = false;
       this.closed = false;
+      this.held = false;
+    }
+    // Pendant un appel, photos et vocaux attendent pour laisser la place à la voix.
+    hold(on) {
+      this.held = on;
+      if (!on) this.pump();
     }
     sendFrame(bytes, { low = false, onProgress } = {}) {
       if (this.closed) return Promise.reject(new Error("liaison ferm\xE9e"));
       const count = Math.ceil(bytes.length / this.chunk);
       if (count > 65535 || bytes.length > MAX_FRAME) return Promise.reject(new Error("trame trop grosse"));
       return new Promise((resolve, reject) => {
-        this.fid = this.fid + 1 & 65535;
+        this.fid = this.fid + 1 & 32767;
         (low ? this.low : this.high).push({ fid: this.fid, bytes, count, i: 0, onProgress, resolve, reject });
         this.pump();
       });
@@ -3031,7 +3073,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
       if (this.pumping) return;
       this.pumping = true;
       while (!this.closed) {
-        const queue = this.high.length ? this.high : this.low;
+        const queue = this.high.length || this.held ? this.high : this.low;
         const job = queue[0];
         if (!job) break;
         const from = job.i * this.chunk, body = job.bytes.subarray(from, from + this.chunk);
@@ -3109,7 +3151,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
       return false;
     }
   };
-  var _Core_instances, keys_fn, key_fn, dropAll_fn, linkFor_fn, found_fn, maybeConnect_fn, up_fn, hello_fn, down_fn, clearInflight_fn, best_fn, frame_fn, onHello_fn, onProof_fn, touch_fn, send_fn, to_fn, tick_fn, index_fn, save_fn, deliver_fn, onMessage_fn, onIncoming_fn, meta_fn, sendReads_fn, removeMember_fn, group_fn;
+  var _Core_instances, card_fn, keys_fn, key_fn, dropAll_fn, linkFor_fn, found_fn, maybeConnect_fn, up_fn, hello_fn, down_fn, clearInflight_fn, best_fn, frame_fn, onHello_fn, onProof_fn, touch_fn, send_fn, to_fn, tick_fn, index_fn, save_fn, deliver_fn, onMessage_fn, onIncoming_fn, meta_fn, sendReads_fn, removeMember_fn, group_fn;
   var Core = class extends Emitter {
     constructor({ transport, store, timing = {} }) {
       super();
@@ -3146,8 +3188,11 @@ label{display:block;font-weight:650;margin-bottom:6px}
     async updateProfile(name, color) {
       Object.assign(this.me, { name: clean(name, LIMITS.name) || this.me.name, color });
       await this.store.put("me", this.me);
-      for (const l of this.links.values()) if (l.ok) __privateMethod(this, _Core_instances, send_fn).call(this, l, { t: "profile", n: this.me.name, c: color });
+      this.broadcastProfile();
       this.emit("change");
+    }
+    broadcastProfile() {
+      for (const l of this.links.values()) if (l.ok) __privateMethod(this, _Core_instances, send_fn).call(this, l, { t: "profile", ...__privateMethod(this, _Core_instances, card_fn).call(this) });
     }
     // ---------- Liaisons ----------
     async start() {
@@ -3160,7 +3205,15 @@ label{display:block;font-weight:650;margin-bottom:6px}
         });
         this.transport.on("found", (f) => __privateMethod(this, _Core_instances, found_fn).call(this, f));
         this.transport.on("link", (l) => l.up ? __privateMethod(this, _Core_instances, up_fn).call(this, l) : __privateMethod(this, _Core_instances, down_fn).call(this, l.linkId));
-        this.transport.on("data", (d) => this.links.get(d.linkId)?.link.receive(d.data));
+        this.transport.on("data", (d) => {
+          const l = this.links.get(d.linkId);
+          if (!l) return;
+          if (!isVoice(d.data)) return l.link.receive(d.data);
+          if (l.ok) {
+            l.last = Date.now();
+            this.emit("voice", { pk: l.peer, data: d.data.subarray(2) });
+          }
+        });
         this.timer = setInterval(() => __privateMethod(this, _Core_instances, tick_fn).call(this), Math.min(this.t.fallback, this.t.ping, 3e3));
       }
       await this.transport.start(this.token);
@@ -3180,6 +3233,27 @@ label{display:block;font-weight:650;margin-bottom:6px}
     }
     nearby() {
       return [...this.contacts.values()].filter((c) => !c.blocked && this.online(c.k));
+    }
+    // Pour les modules (stories, appels, photos) : résout quand tout est parti, échoue si hors de portée.
+    sendTo(pk, msg, opts = {}) {
+      const l = __privateMethod(this, _Core_instances, best_fn).call(this, pk);
+      return l ? __privateMethod(this, _Core_instances, send_fn).call(this, l, msg, { onProgress() {
+      }, ...opts }) : Promise.reject(new Error("hors de port\xE9e"));
+    }
+    voiceTo(pk, data) {
+      const l = __privateMethod(this, _Core_instances, best_fn).call(this, pk);
+      if (l) this.transport.sendFast(l.id, concat([255, 255], data)).catch(() => {
+      });
+      return !!l;
+    }
+    voiceRoom(pk) {
+      return (__privateMethod(this, _Core_instances, best_fn).call(this, pk)?.mtu || 0) - 2;
+    }
+    hold(pk, on) {
+      for (const l of this.links.values()) if (l.peer === pk) l.link.hold(on);
+    }
+    sharedKey(pk) {
+      return __privateMethod(this, _Core_instances, key_fn).call(this, pk);
     }
     pause() {
       for (const l of this.links.values()) if (l.ok) __privateMethod(this, _Core_instances, send_fn).call(this, l, { t: "bye" });
@@ -3250,8 +3324,8 @@ label{display:block;font-weight:650;margin-bottom:6px}
       const m = this.messages.get(id);
       if (!m) return;
       this.messages.delete(id);
-      const list = this.byChat.get(m.chat);
-      list.splice(list.indexOf(m), 1);
+      const list2 = this.byChat.get(m.chat);
+      list2.splice(list2.indexOf(m), 1);
       await this.store.del("messages", id);
       await this.store.del("blobs", id);
       this.emit("change");
@@ -3302,6 +3376,10 @@ label{display:block;font-weight:650;margin-bottom:6px}
     }
   };
   _Core_instances = new WeakSet();
+  // ph = empreinte de la photo de profil ; la photo elle-même n'est envoyée que si l'autre la demande
+  card_fn = function() {
+    return { n: this.me.name, c: this.me.color, ph: this.me.ph || "" };
+  };
   keys_fn = function() {
     this.pk = this.me.pk;
     this.sk = unb64(this.me.sk);
@@ -3339,7 +3417,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   };
   up_fn = function({ linkId, mtu, role, token }) {
     __privateMethod(this, _Core_instances, down_fn).call(this, linkId);
-    const l = { id: linkId, role, token, last: Date.now(), nonce: randomHex(8), ok: false, stale: false };
+    const l = { id: linkId, mtu, role, token, last: Date.now(), nonce: randomHex(8), ok: false, stale: false };
     l.link = new Link(linkId, mtu, (p) => this.transport.send(linkId, p), (f) => __privateMethod(this, _Core_instances, frame_fn).call(this, l, f));
     this.links.set(linkId, l);
     __privateMethod(this, _Core_instances, hello_fn).call(this, l);
@@ -3381,6 +3459,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
       if (back2 && msg.t !== "bye") {
         this.emit("change");
         this.flush(l.peer);
+        this.emit("online", l.peer);
       }
     } catch {
     }
@@ -3389,7 +3468,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
     if (l.peer || !isKey(h.k) || h.k === this.pk || typeof h.r !== "string") return;
     l.peer = h.k;
     l.token = String(h.d);
-    __privateMethod(this, _Core_instances, send_fn).call(this, l, { t: "proof", r: h.r.slice(0, 32), n: this.me.name, c: this.me.color });
+    __privateMethod(this, _Core_instances, send_fn).call(this, l, { t: "proof", r: h.r.slice(0, 32), ...__privateMethod(this, _Core_instances, card_fn).call(this) });
   };
   onProof_fn = async function(l, m) {
     if (l.ok || m.r !== l.nonce) return;
@@ -3403,12 +3482,14 @@ label{display:block;font-weight:650;margin-bottom:6px}
       }
     this.emit("change");
     this.flush(l.peer);
+    this.emit("online", l.peer);
   };
   touch_fn = async function(k, m) {
     const c = this.contacts.get(k) || { k, met: Date.now() };
-    Object.assign(c, { name: clean(m.n, LIMITS.name) || "Sans nom", color: Number(m.c) || 0, lastSeen: Date.now() });
+    Object.assign(c, { want: clean(m.ph, 40), name: clean(m.n, LIMITS.name) || "Sans nom", color: Number(m.c) || 0, lastSeen: Date.now() });
     this.contacts.set(k, c);
     await this.store.put("contacts", c);
+    this.emit("profile", c);
   };
   send_fn = function(l, msg, { blob, low, onProgress } = {}) {
     const json = utf8(JSON.stringify({ ...msg, f: this.pk })), head = new Uint8Array(4);
@@ -3453,10 +3534,10 @@ label{display:block;font-weight:650;margin-bottom:6px}
   index_fn = function(m) {
     this.messages.set(m.id, m);
     if (!this.byChat.has(m.chat)) this.byChat.set(m.chat, []);
-    const list = this.byChat.get(m.chat);
-    let i = list.length;
-    while (i && list[i - 1].at > m.at) i--;
-    list.splice(i, 0, m);
+    const list2 = this.byChat.get(m.chat);
+    let i = list2.length;
+    while (i && list2[i - 1].at > m.at) i--;
+    list2.splice(i, 0, m);
   };
   save_fn = function(m) {
     return this.store.put("messages", m);
@@ -3518,6 +3599,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
       return this.emit("change");
     }
     if (m.t === "msg") return __privateMethod(this, _Core_instances, onIncoming_fn).call(this, pk, m, blob);
+    this.emit("wire", { pk, m, blob });
   };
   onIncoming_fn = async function(pk, m, blob) {
     const ack = () => __privateMethod(this, _Core_instances, to_fn).call(this, pk, { t: "ack", ids: [m.id] });
@@ -3559,7 +3641,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   };
   meta_fn = function(x) {
     const n = (v) => Math.max(0, Math.min(1e4, Number(v) || 0));
-    return x && { w: n(x.w), h: n(x.h), dur: n(x.dur), wave: Array.isArray(x.wave) ? x.wave.slice(0, 40).map(n) : void 0 };
+    return x && { w: n(x.w), h: n(x.h), dur: n(x.dur), wave: Array.isArray(x.wave) ? x.wave.slice(0, 40).map(n) : void 0, story: x.story ? clean(x.story, 80) : void 0 };
   };
   sendReads_fn = async function(pk) {
     const due = [...this.messages.values()].filter((m) => m.owe && m.from === pk);
@@ -3579,7 +3661,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   group_fn = async function(pk, d) {
     const known = this.groups.get(d.id);
     const members = (Array.isArray(d.members) ? d.members : []).slice(0, LIMITS.members).filter((x) => isKey(x?.k)).map((x) => ({ k: x.k, n: clean(x.n, LIMITS.name) || "Sans nom" }));
-    const has = (list, k) => list.some((x) => x.k === k);
+    const has = (list2, k) => list2.some((x) => x.k === k);
     if (known) {
       if (pk === known.by && !known.left && Number(d.v) > known.v && has(members, this.pk)) {
         Object.assign(known, { name: clean(d.name, LIMITS.name) || known.name, v: Number(d.v), members });
@@ -3594,8 +3676,348 @@ label{display:block;font-weight:650;margin-bottom:6px}
     return g;
   };
 
+  // src/social.js
+  var import_tweetnacl2 = __toESM(require_nacl_fast(), 1);
+  var DAY = 864e5;
+  var PIC_MAX = 4e4;
+  var STORY_MAX = 2e5;
+  var isJpeg = (b) => b?.length > 100 && b[0] === 255 && b[1] === 216;
+  var finger = (b) => hex(import_tweetnacl2.default.hash(b).subarray(0, 12));
+  var _Social_instances, checkPic_fn, views_fn, flush_fn, wire_fn;
+  var Social = class extends Emitter {
+    constructor(core2) {
+      super();
+      __privateAdd(this, _Social_instances);
+      this.core = core2;
+      this.stories = /* @__PURE__ */ new Map();
+      this.busy = /* @__PURE__ */ new Set();
+      core2.on("profile", (c) => __privateMethod(this, _Social_instances, checkPic_fn).call(this, c));
+      core2.on("online", (pk) => __privateMethod(this, _Social_instances, flush_fn).call(this, pk));
+      core2.on("wire", (w) => __privateMethod(this, _Social_instances, wire_fn).call(this, w).catch(() => {
+      }));
+    }
+    async load() {
+      for (const s of await this.core.store.all("stories")) this.stories.set(s.id, s);
+      await this.prune();
+    }
+    // ---------- Photo de profil ----------
+    async setPhoto(bytes) {
+      const c = this.core;
+      if (bytes) {
+        await c.store.putBlob("pic:" + c.pk, bytes);
+        c.me.ph = finger(bytes);
+      } else {
+        await c.store.del("blobs", "pic:" + c.pk);
+        c.me.ph = "";
+      }
+      await c.store.put("me", c.me);
+      this.emit("pic", c.pk);
+      c.broadcastProfile();
+      c.emit("change");
+    }
+    // ---------- Stories ----------
+    live() {
+      const t = Date.now();
+      return [...this.stories.values()].filter((s) => !s.gone && s.at + DAY > t && !this.core.contacts.get(s.from)?.blocked).sort((a, b) => a.at - b.at);
+    }
+    async prune() {
+      for (const s of [...this.stories.values()]) if (s.at + DAY <= Date.now()) {
+        this.stories.delete(s.id);
+        await this.core.store.del("stories", s.id);
+        await this.core.store.del("blobs", s.id);
+      }
+    }
+    async post({ body = "", color = 0, blob, meta }) {
+      const s = { id: randomHex(12), from: this.core.pk, at: Date.now(), kind: blob ? "photo" : "text", body: body.trim().slice(0, 400), color, meta, got: {}, seen: {} };
+      if (blob) await this.core.store.putBlob(s.id, blob);
+      this.stories.set(s.id, s);
+      await this.core.store.put("stories", s);
+      this.core.emit("change");
+      for (const c of this.core.nearby()) __privateMethod(this, _Social_instances, flush_fn).call(this, c.k);
+      return s;
+    }
+    async remove(id) {
+      const s = this.stories.get(id);
+      s.gone = true;
+      await this.core.store.put("stories", s);
+      await this.core.store.del("blobs", id);
+      for (const k of Object.keys(s.got)) this.core.sendTo(k, { t: "sdel", id }).catch(() => {
+      });
+      this.core.emit("change");
+    }
+    async view(id) {
+      const s = this.stories.get(id);
+      if (!s || s.from === this.core.pk || s.viewed) return;
+      s.viewed = Date.now();
+      s.owe = true;
+      await this.core.store.put("stories", s);
+      __privateMethod(this, _Social_instances, views_fn).call(this, s.from);
+      this.core.emit("change");
+    }
+  };
+  _Social_instances = new WeakSet();
+  checkPic_fn = async function(c) {
+    if ((c.ph || "") === c.want) return;
+    if (c.want) return this.core.sendTo(c.k, { t: "wantpic" }).catch(() => {
+    });
+    c.ph = "";
+    await this.core.store.del("blobs", "pic:" + c.k);
+    await this.core.store.put("contacts", c);
+    this.emit("pic", c.k);
+    this.core.emit("change");
+  };
+  views_fn = function(pk) {
+    const due = [...this.stories.values()].filter((s) => s.owe && s.from === pk);
+    if (due.length) this.core.sendTo(pk, { t: "sview", ids: due.map((s) => s.id) }).then(() => {
+      for (const s of due) {
+        s.owe = false;
+        this.core.store.put("stories", s);
+      }
+    }, () => {
+    });
+  };
+  flush_fn = async function(pk) {
+    const me = this.core.pk;
+    if (this.core.contacts.get(pk)?.blocked) return;
+    __privateMethod(this, _Social_instances, views_fn).call(this, pk);
+    for (const s of [...this.stories.values()].filter((s2) => s2.from === me && s2.at + DAY > Date.now()).sort((a, b) => a.at - b.at)) {
+      const key = s.id + pk;
+      if (s.gone) {
+        if (s.got[pk]) this.core.sendTo(pk, { t: "sdel", id: s.id }).catch(() => {
+        });
+        continue;
+      }
+      if (s.got[pk] || this.busy.has(key)) continue;
+      this.busy.add(key);
+      try {
+        const blob = s.kind === "photo" ? await this.core.store.getBlob(s.id) : void 0;
+        await this.core.sendTo(pk, { t: "story", id: s.id, at: s.at, kind: s.kind, body: s.body, color: s.color, meta: s.meta }, { blob, low: !!blob });
+      } catch {
+      } finally {
+        setTimeout(() => this.busy.delete(key), 3e3).unref?.();
+      }
+    }
+  };
+  wire_fn = async function({ pk, m, blob }) {
+    var _a;
+    const { store } = this.core, c = this.core.contacts.get(pk);
+    if (!c) return;
+    if (m.t === "wantpic") {
+      const b = this.core.me.ph && await store.getBlob("pic:" + this.core.pk);
+      if (b) await this.core.sendTo(pk, { t: "pic" }, { blob: b, low: true });
+      return;
+    }
+    if (m.t === "pic") {
+      if (!isJpeg(blob) || blob.length > PIC_MAX || finger(blob) !== c.want) return;
+      await store.putBlob("pic:" + pk, blob);
+      c.ph = c.want;
+      await store.put("contacts", c);
+      this.emit("pic", pk);
+      return this.core.emit("change");
+    }
+    if (m.t === "story") {
+      const now = Date.now(), at = Math.min(Number(m.at) || 0, now);
+      if (!/^[0-9a-f]{24}$/.test(m.id) || at + DAY < now) return;
+      const old = this.stories.get(m.id);
+      if (old && old.from !== pk) return;
+      if (!old) {
+        if (m.kind === "photo" && (!isJpeg(blob) || blob.length > STORY_MAX)) return;
+        if ([...this.stories.values()].filter((s2) => s2.from === pk).length >= 30) return;
+        const s = { id: m.id, from: pk, at, kind: m.kind === "photo" ? "photo" : "text", body: String(m.body ?? "").slice(0, 400), color: Number(m.color) || 0 };
+        if (s.kind === "photo") await store.putBlob(s.id, blob);
+        this.stories.set(s.id, s);
+        await store.put("stories", s);
+        this.core.emit("change");
+      }
+      return this.core.sendTo(pk, { t: "sack", id: m.id });
+    }
+    if (m.t === "sack" || m.t === "sview") {
+      for (const id of (m.ids || [m.id]).slice(0, 50)) {
+        const s = this.stories.get(id);
+        if (s?.from !== this.core.pk) continue;
+        s.got[pk] = 1;
+        if (m.t === "sview") (_a = s.seen)[pk] || (_a[pk] = Date.now());
+        await store.put("stories", s);
+      }
+      return this.core.emit("change");
+    }
+    if (m.t === "sdel") {
+      const s = this.stories.get(m.id);
+      if (s?.from !== pk) return;
+      this.stories.delete(m.id);
+      await store.del("stories", m.id);
+      await store.del("blobs", m.id);
+      this.core.emit("change");
+    }
+  };
+
+  // src/calls.js
+  var import_tweetnacl3 = __toESM(require_nacl_fast(), 1);
+  var NEED = 4 + 16 + 131;
+  var _Calls_instances, begin_fn, signalTo_fn, mic_fn, connect_fn, finish_fn, signal_fn, nonce_fn, speak_fn, voice_fn;
+  var Calls = class extends Emitter {
+    constructor(core2, makeAudio, timing = {}) {
+      super();
+      __privateAdd(this, _Calls_instances);
+      Object.assign(this, { core: core2, makeAudio, log: [], now: null, t: { ring: 35e3, lost: 8e3, ...timing } });
+      core2.on("wire", ({ pk, m }) => m.t === "call" && __privateMethod(this, _Calls_instances, signal_fn).call(this, pk, m));
+      core2.on("voice", (v) => __privateMethod(this, _Calls_instances, voice_fn).call(this, v));
+    }
+    async load() {
+      this.log = (await this.core.store.all("calls")).sort((a, b) => b.at - a.at);
+    }
+    get missed() {
+      return this.log.filter((c) => c.state === "missed" && !c.seen).length;
+    }
+    async markSeen() {
+      for (const c of this.log) if (!c.seen) {
+        c.seen = true;
+        await this.core.store.put("calls", c);
+      }
+    }
+    async clear() {
+      for (const c of this.log) await this.core.store.del("calls", c.id);
+      this.log = [];
+      this.emit("change");
+    }
+    async call(pk) {
+      if (this.now) return;
+      if (!this.core.online(pk)) throw new Error("Cette personne n\u2019est pas \xE0 port\xE9e.");
+      if (this.core.voiceRoom(pk) < NEED) throw new Error("La liaison Bluetooth est trop lente pour un appel.");
+      __privateMethod(this, _Calls_instances, begin_fn).call(this, pk, randomHex(8), "out");
+      const c = this.now;
+      try {
+        if (!await __privateMethod(this, _Calls_instances, mic_fn).call(this, c)) return;
+      } catch {
+        this.now === c && __privateMethod(this, _Calls_instances, finish_fn).call(this, "cancelled", false);
+        throw new Error("Autorise le micro pour appeler.");
+      }
+      if (c.state === "calling") await __privateMethod(this, _Calls_instances, signalTo_fn).call(this, pk, "ring", c.id);
+    }
+    async accept() {
+      const c = this.now;
+      if (c?.state !== "ringing") return;
+      c.state = "joining";
+      clearTimeout(this.timer);
+      this.emit("change");
+      try {
+        if (!await __privateMethod(this, _Calls_instances, mic_fn).call(this, c)) return;
+      } catch {
+        this.now === c && __privateMethod(this, _Calls_instances, finish_fn).call(this, "declined", true);
+        throw new Error("Autorise le micro pour r\xE9pondre.");
+      }
+      await __privateMethod(this, _Calls_instances, signalTo_fn).call(this, c.k, "accept", c.id);
+      __privateMethod(this, _Calls_instances, connect_fn).call(this, c);
+    }
+    hang() {
+      const c = this.now;
+      if (c) __privateMethod(this, _Calls_instances, finish_fn).call(this, c.state === "active" ? "done" : c.dir === "out" ? "cancelled" : "declined", true);
+    }
+    mute() {
+      const c = this.now;
+      if (!c) return;
+      c.muted = !c.muted;
+      if (c.audio) c.audio.muted = c.muted;
+      this.emit("change");
+    }
+  };
+  _Calls_instances = new WeakSet();
+  begin_fn = function(pk, id, dir) {
+    this.now = { k: pk, id, dir, state: dir === "out" ? "calling" : "ringing", at: Date.now(), muted: false, tx: 0, rx: -1 };
+    this.timer = setTimeout(() => __privateMethod(this, _Calls_instances, finish_fn).call(this, dir === "out" ? "noanswer" : "missed", dir === "out"), this.t.ring);
+    this.timer.unref?.();
+    this.emit("change");
+  };
+  signalTo_fn = function(pk, a, id) {
+    return this.core.sendTo(pk, { t: "call", a, id }).catch(() => {
+    });
+  };
+  mic_fn = async function(c) {
+    const audio = this.makeAudio();
+    await audio.start((f) => __privateMethod(this, _Calls_instances, speak_fn).call(this, c, f));
+    if (this.now !== c) {
+      audio.stop();
+      return false;
+    }
+    c.audio = audio;
+    audio.muted = c.muted;
+    return true;
+  };
+  connect_fn = function(c) {
+    clearTimeout(this.timer);
+    Object.assign(c, { state: "active", since: Date.now(), heard: Date.now() });
+    if (c.audio) c.audio.on = true;
+    this.core.hold(c.k, true);
+    this.timer = setInterval(() => {
+      if (this.core.online(c.k)) c.gone = 0;
+      else if (!c.gone) c.gone = Date.now();
+      else if (Date.now() - c.gone > this.t.lost) __privateMethod(this, _Calls_instances, finish_fn).call(this, "done", false);
+    }, Math.min(1e3, this.t.lost / 2));
+    this.timer.unref?.();
+    this.emit("change");
+  };
+  finish_fn = async function(state, tell) {
+    const c = this.now;
+    if (!c) return;
+    this.now = null;
+    clearTimeout(this.timer);
+    clearInterval(this.timer);
+    c.audio?.stop();
+    this.core.hold(c.k, false);
+    if (tell) __privateMethod(this, _Calls_instances, signalTo_fn).call(this, c.k, "end", c.id);
+    const e = { id: c.id, k: c.k, dir: c.dir, at: c.at, state, dur: c.since ? Math.round((Date.now() - c.since) / 1e3) : 0, seen: state !== "missed" };
+    this.log.unshift(e);
+    this.emit("end", e);
+    this.emit("change");
+    await this.core.store.put("calls", e);
+    for (const x of this.log.splice(200)) await this.core.store.del("calls", x.id);
+  };
+  signal_fn = function(pk, m) {
+    const c = this.now, same = c && c.k === pk && c.id === m.id;
+    if (typeof m.id !== "string" || !/^[0-9a-f]{16}$/.test(m.id)) return;
+    if (m.a === "ring") {
+      if (same || this.log.some((x) => x.id === m.id)) return;
+      if (c?.k === pk && c.state === "calling") {
+        c.id = c.id < m.id ? c.id : m.id;
+        if (c.audio) __privateMethod(this, _Calls_instances, connect_fn).call(this, c);
+        return;
+      }
+      if (c) return __privateMethod(this, _Calls_instances, signalTo_fn).call(this, pk, "busy", m.id);
+      return __privateMethod(this, _Calls_instances, begin_fn).call(this, pk, m.id, "in");
+    }
+    if (!same) return;
+    if (m.a === "accept" && c.state === "calling") __privateMethod(this, _Calls_instances, connect_fn).call(this, c);
+    else if (m.a === "busy") __privateMethod(this, _Calls_instances, finish_fn).call(this, "busy", false);
+    else if (m.a === "end") __privateMethod(this, _Calls_instances, finish_fn).call(this, c.since ? "done" : c.dir === "out" ? "refused" : "missed", false);
+  };
+  nonce_fn = function(id, mine, n) {
+    const out = new Uint8Array(24);
+    for (let i = 0; i < 8; i++) out[i] = parseInt(id.substr(i * 2, 2), 16);
+    out[8] = mine;
+    out[9] = 86;
+    new DataView(out.buffer).setUint32(20, n);
+    return out;
+  };
+  speak_fn = function(c, frame) {
+    if (this.now !== c || c.state !== "active") return;
+    const n = c.tx++, head = new Uint8Array(4);
+    new DataView(head.buffer).setUint32(0, n);
+    this.core.voiceTo(c.k, concat(head, import_tweetnacl3.default.secretbox(frame, __privateMethod(this, _Calls_instances, nonce_fn).call(this, c.id, this.core.pk < c.k ? 1 : 2, n), this.core.sharedKey(c.k))));
+  };
+  voice_fn = function({ pk, data }) {
+    const c = this.now;
+    if (c?.state !== "active" || c.k !== pk || data.length < 24) return;
+    const n = new DataView(data.buffer, data.byteOffset).getUint32(0);
+    if (n <= c.rx) return;
+    const f = import_tweetnacl3.default.secretbox.open(data.slice(4), __privateMethod(this, _Calls_instances, nonce_fn).call(this, c.id, this.core.pk < pk ? 2 : 1, n), this.core.sharedKey(pk));
+    if (!f || f.length !== 131) return;
+    c.rx = n;
+    c.heard = Date.now();
+    c.audio?.play(f);
+  };
+
   // src/store.js
-  var KEYS = { me: "id", contacts: "k", groups: "id", messages: "id", blobs: "id" };
+  var KEYS = { me: "id", contacts: "k", groups: "id", messages: "id", blobs: "id", stories: "id", calls: "id" };
   var wrap = (r) => new Promise((ok, ko) => {
     r.onsuccess = () => ok(r.result);
     r.onerror = () => ko(r.error);
@@ -3606,9 +4028,9 @@ label{display:block;font-weight:650;margin-bottom:6px}
       __privateAdd(this, _IdbStore_instances);
     }
     async open() {
-      const r = indexedDB.open("portee", 1);
+      const r = indexedDB.open("portee", 2);
       r.onupgradeneeded = () => {
-        for (const [n, keyPath] of Object.entries(KEYS)) r.result.createObjectStore(n, { keyPath });
+        for (const [n, keyPath] of Object.entries(KEYS)) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath });
       };
       this.db = await wrap(r);
       try {
@@ -3620,6 +4042,9 @@ label{display:block;font-weight:650;margin-bottom:6px}
     async load() {
       const [me, contacts, groups, messages] = await Promise.all(["me", "contacts", "groups", "messages"].map((n) => wrap(__privateMethod(this, _IdbStore_instances, s_fn).call(this, n, "readonly").getAll())));
       return { me: me[0], contacts, groups, messages };
+    }
+    all(n) {
+      return wrap(__privateMethod(this, _IdbStore_instances, s_fn).call(this, n, "readonly").getAll());
     }
     put(n, o) {
       return wrap(__privateMethod(this, _IdbStore_instances, s_fn).call(this, n, "readwrite").put(o));
@@ -3637,27 +4062,6 @@ label{display:block;font-weight:650;margin-bottom:6px}
   _IdbStore_instances = new WeakSet();
   s_fn = function(n, mode) {
     return this.db.transaction(n, mode).objectStore(n);
-  };
-  var MemoryStore = class {
-    constructor() {
-      this.d = Object.fromEntries(Object.keys(KEYS).map((n) => [n, /* @__PURE__ */ new Map()]));
-    }
-    async load() {
-      const v = (n) => [...this.d[n].values()].map((x) => structuredClone(x));
-      return { me: v("me")[0], contacts: v("contacts"), groups: v("groups"), messages: v("messages") };
-    }
-    async put(n, o) {
-      this.d[n].set(o[KEYS[n]], structuredClone(o));
-    }
-    async del(n, k) {
-      this.d[n].delete(k);
-    }
-    async putBlob(id, data) {
-      this.d.blobs.set(id, { id, data });
-    }
-    async getBlob(id) {
-      return this.d.blobs.get(id)?.data;
-    }
   };
 
   // src/native.js
@@ -3685,88 +4089,28 @@ label{display:block;font-weight:650;margin-bottom:6px}
       return Ble.disconnect({ linkId }).catch(() => {
       });
     }
+    sendFast(linkId, packet) {
+      return Ble.sendFast({ linkId, data: b64(packet) });
+    }
     send(linkId, packet) {
       return Ble.send({ linkId, data: b64(packet) });
     }
   };
-
-  // src/air.js
-  var Air = class {
-    constructor({ mtu = 180, delay = 0, loss = 0 } = {}) {
-      Object.assign(this, { mtu, delay, loss });
-      this.nodes = /* @__PURE__ */ new Set();
-      this.cuts = /* @__PURE__ */ new Set();
-      this.n = 0;
-    }
-    transport() {
-      return new AirTransport(this);
-    }
-    key(a, b) {
-      return [a.token, b.token].sort().join();
-    }
-    setRange(a, b, near) {
-      const k = this.key(a, b);
-      if (near) this.cuts.delete(k);
-      else {
-        this.cuts.add(k);
-        for (const [id, l] of a.pipes) if (l.to === b) a.drop(id);
-      }
-    }
-    near(a, b) {
-      return a !== b && !this.cuts.has(this.key(a, b));
-    }
-  };
-  var AirTransport = class extends Emitter {
-    constructor(air) {
-      super();
-      this.air = air;
-      this.pipes = /* @__PURE__ */ new Map();
-      this.rssi = -60;
-    }
-    async start(token) {
-      this.token = token;
-      this.air.nodes.add(this);
-      this.emit("state", { state: "on" });
-      const scan = () => {
-        for (const o of this.air.nodes) if (this.air.near(this, o)) this.emit("found", { deviceId: o.token, token: o.token, rssi: o.rssi });
-      };
-      setTimeout(scan, 20).unref?.();
-      this.timer = setInterval(scan, 300);
-      this.timer.unref?.();
+  var WebTransport = class extends Emitter {
+    async start() {
+      this.emit("state", { state: "web" });
     }
     async stop() {
-      clearInterval(this.timer);
-      this.air.nodes.delete(this);
-      for (const id of [...this.pipes.keys()]) this.drop(id);
     }
-    async connect(deviceId) {
-      const o = [...this.air.nodes].find((x) => x.token === deviceId);
-      if (!o || !this.air.near(this, o)) throw new Error("hors de port\xE9e");
-      const a = "c" + ++this.air.n, b = "p" + this.air.n;
-      this.pipes.set(a, { to: o, id: b });
-      o.pipes.set(b, { to: this, id: a });
-      o.emit("link", { linkId: b, up: true, mtu: this.air.mtu, role: "peripheral" });
-      this.emit("link", { linkId: a, up: true, mtu: this.air.mtu, role: "central", token: deviceId });
+    async connect() {
+      throw new Error("pas de Bluetooth");
     }
-    drop(id) {
-      const l = this.pipes.get(id);
-      if (!l) return;
-      this.pipes.delete(id);
-      l.to.pipes.delete(l.id);
-      this.emit("link", { linkId: id, up: false });
-      l.to.emit("link", { linkId: l.id, up: false });
+    async disconnect() {
     }
-    async disconnect(id) {
-      this.drop(id);
+    async send() {
+      throw new Error("pas de Bluetooth");
     }
-    async send(id, packet) {
-      const l = this.pipes.get(id);
-      if (!l) throw new Error("coup\xE9");
-      if (packet.length > this.air.mtu) throw new Error("paquet trop long");
-      const copy = packet.slice();
-      await new Promise((r) => this.air.delay ? setTimeout(r, this.air.delay) : queueMicrotask(r));
-      if (!this.pipes.has(id)) throw new Error("coup\xE9");
-      if (Math.random() >= this.air.loss) l.to.emit("data", { linkId: l.id, data: copy });
+    async sendFast() {
     }
   };
 
@@ -3775,8 +4119,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   var MAX_SECONDS = 60;
   var STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767];
   var IDX = [-1, -1, -1, -1, 2, 4, 6, 8];
-  function stepper() {
-    let p = 0, i = 0;
+  function stepper(p = 0, i = 0) {
     const apply = (c) => {
       const s = STEP[i];
       let d = s >> 3;
@@ -3787,7 +4130,9 @@ label{display:block;font-weight:650;margin-bottom:6px}
       i = Math.max(0, Math.min(88, i + IDX[c & 7]));
       return p;
     };
-    return { apply, code(x) {
+    return { apply, get state() {
+      return [p, i];
+    }, code(x) {
       let d = x - p, c = 0, s = STEP[i];
       if (d < 0) {
         c = 8;
@@ -3852,6 +4197,87 @@ label{display:block;font-weight:650;margin-bottom:6px}
     for (let i = 0; i < f32.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f32[i])) * 32767, true);
     return new Blob([b.buffer], { type: "audio/wav" });
   }
+  var CALL_RATE = 8e3;
+  var CALL_FRAME = 256;
+  var CallEncoder = class {
+    constructor() {
+      this.st = stepper();
+    }
+    frame(x) {
+      const [p, i] = this.st.state, out = new Uint8Array(3 + CALL_FRAME / 2);
+      new DataView(out.buffer).setInt16(0, p);
+      out[2] = i;
+      for (let n = 0; n < CALL_FRAME; n++) out[3 + (n >> 1)] |= this.st.code(Math.round(Math.max(-1, Math.min(1, x[n])) * 32767)) << (n & 1 ? 4 : 0);
+      return out;
+    }
+  };
+  function decodeCall(b) {
+    const st = stepper(new DataView(b.buffer, b.byteOffset).getInt16(0), Math.min(88, b[2])), out = new Float32Array((b.length - 3) * 2);
+    for (let n = 0; n < out.length; n++) out[n] = st.apply(b[3 + (n >> 1)] >> (n & 1 ? 4 : 0) & 15) / 32768;
+    return out;
+  }
+  var CallAudio = class {
+    constructor() {
+      this.muted = false;
+      this.next = 0;
+    }
+    async start(onFrame) {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      this.ctx.resume();
+      const enc2 = new CallEncoder(), ratio = this.ctx.sampleRate / CALL_RATE;
+      let rest = new Float32Array(0), pend = [], quiet = 0;
+      this.src = this.ctx.createMediaStreamSource(this.stream);
+      this.low = this.ctx.createBiquadFilter();
+      this.low.type = "lowpass";
+      this.low.frequency.value = 3400;
+      this.node = this.ctx.createScriptProcessor(1024, 1, 1);
+      this.node.onaudioprocess = (e) => {
+        if (!this.on) return;
+        const x = e.inputBuffer.getChannelData(0), all = new Float32Array(rest.length + x.length);
+        all.set(rest);
+        all.set(x, rest.length);
+        let pos = this.phase || 0;
+        for (; pos + 1 < all.length; pos += ratio) {
+          const k = Math.floor(pos);
+          pend.push(all[k] + (all[k + 1] - all[k]) * (pos - k));
+        }
+        const keep = Math.min(all.length, Math.floor(pos));
+        rest = all.slice(keep);
+        this.phase = pos - keep;
+        while (pend.length >= CALL_FRAME) {
+          const f = pend.splice(0, CALL_FRAME);
+          if (this.muted) continue;
+          let top = 0;
+          for (const v of f) top = Math.max(top, Math.abs(v));
+          quiet = top > 8e-3 ? 0 : quiet + 1;
+          if (quiet < 12) onFrame(enc2.frame(f));
+        }
+      };
+      this.src.connect(this.low);
+      this.low.connect(this.node);
+      this.node.connect(this.ctx.destination);
+    }
+    play(b) {
+      if (!this.ctx) return;
+      const x = decodeCall(b), now = this.ctx.currentTime;
+      if (this.next < now) this.next = now + 0.12;
+      if (this.next > now + 0.5) return;
+      const buf = this.ctx.createBuffer(1, x.length, CALL_RATE), s = this.ctx.createBufferSource();
+      buf.getChannelData(0).set(x);
+      s.buffer = buf;
+      s.connect(this.ctx.destination);
+      s.start(this.next);
+      this.next += x.length / CALL_RATE;
+    }
+    stop() {
+      this.on = false;
+      this.stream?.getTracks().forEach((t) => t.stop());
+      this.ctx?.close().catch(() => {
+      });
+      this.ctx = null;
+    }
+  };
   var Recorder = class {
     async start() {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -3895,105 +4321,22 @@ label{display:block;font-weight:650;margin-bottom:6px}
     }
   };
 
-  // src/demo.js
-  var wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  var REPLIES = {
-    "In\xE8s": ["Re\xE7u ! Et sans r\xE9seau, c\u2019est quand m\xEAme fort \u{1F604}", "Je suis au fond de la salle, je t\u2019entends presque", "Ok, on se retrouve \xE0 l\u2019entr\xE9e ?", "Envoie une photo pour voir !"],
-    "Malo": ["Nickel", "\xC7a marche m\xEAme dans le m\xE9tro", "Je te redis dans 5 min", "Haha"],
-    "Sofia": ["Merci !", "Bien re\xE7u \u{1F44D}", "J\u2019arrive"]
-  };
-  function tune() {
-    const notes = [[659, 0.28], [784, 0.28], [880, 0.5], [784, 0.25], [659, 0.25], [587, 0.7]], n = Math.round(RATE * 2.4), x = new Float32Array(n);
-    let o = 0, ph = 0;
-    for (const [f, d] of notes) {
-      const len = d * RATE;
-      for (let i = 0; i < len && o < n; i++, o++) {
-        ph += 2 * Math.PI * (f * (1 + 6e-3 * Math.sin(i / RATE * 34))) / RATE;
-        x[o] = 0.5 * Math.sin(ph) * Math.min(1, i / 300, (len - i) / 700);
-      }
-    }
-    return { blob: encode2(x), meta: { dur: n / RATE, wave: waveform(x) } };
-  }
-  async function picture() {
-    const c = document.createElement("canvas");
-    c.width = 800;
-    c.height = 600;
-    const g = c.getContext("2d"), sky = g.createLinearGradient(0, 0, 0, 430);
-    sky.addColorStop(0, "#f2784b");
-    sky.addColorStop(1, "#ffd58a");
-    g.fillStyle = sky;
-    g.fillRect(0, 0, 800, 600);
-    g.fillStyle = "#fff3cf";
-    g.beginPath();
-    g.arc(560, 285, 58, 0, 7);
-    g.fill();
-    const hill = (col, y, a, k) => {
-      g.fillStyle = col;
-      g.beginPath();
-      g.moveTo(0, 600);
-      for (let x = 0; x <= 800; x += 8) g.lineTo(x, y + a * Math.sin(x / k) + a * 0.4 * Math.sin(x / (k * 0.37)));
-      g.lineTo(800, 600);
-      g.fill();
-    };
-    hill("#c8636a", 350, 40, 120);
-    hill("#7c3b64", 430, 30, 90);
-    hill("#3a1b47", 510, 22, 150);
-    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.7));
-    return new Uint8Array(await blob.arrayBuffer());
-  }
-  function demo() {
-    const air = new Air({ mtu: 244, delay: 4 }), bots = {};
-    const transport = air.transport();
-    async function run(me) {
-      for (const [name, color, rssi] of [["In\xE8s", 1, -52], ["Malo", 3, -68], ["Sofia", 4, -82]]) {
-        const b = new Core({ transport: air.transport(), store: new MemoryStore(), timing: { fallback: 700 } });
-        b.transport.rssi = rssi;
-        await b.load();
-        await b.createProfile(name, color);
-        await b.start();
-        bots[name] = b;
-        let i = 0;
-        b.on("incoming", async (m) => {
-          if (m.from !== me.pk) return;
-          await wait(700);
-          await b.markRead(m.chat);
-          if (m.chat.startsWith("g:") && name !== "Malo") return;
-          if (!["text", "photo", "voice"].includes(m.kind)) return;
-          b.sendTyping(m.chat);
-          await wait(1500);
-          await b.post(m.chat, { body: m.kind === "photo" ? "Trop belle la photo !" : m.kind === "voice" ? "J\u2019ai \xE9cout\xE9 ton vocal \u{1F3A7}" : REPLIES[name][i++ % REPLIES[name].length] });
-        });
-      }
-      const { "In\xE8s": ines, Malo: malo, Sofia: sofia } = bots;
-      for (let n = 0; n < 200 && !(ines.online(me.pk) && malo.online(me.pk) && sofia.online(me.pk) && malo.nearby().length === 3); n++) await wait(50);
-      await sofia.post(me.pk, { body: "Tu as bien re\xE7u le programme de demain ?" });
-      const g = await malo.createGroup("Rando dimanche", [me.pk, ines.pk, sofia.pk]);
-      await wait(300);
-      await malo.post(g.id, { body: "D\xE9part 9 h devant la gare. Pas de r\xE9seau l\xE0-haut, on reste sur Port\xE9e" });
-      await wait(200);
-      await ines.post(g.id, { body: "Parfait, je prends le pique-nique" });
-      await ines.post(me.pk, { body: "Regarde la vue d\u2019ici !" });
-      await ines.post(me.pk, { kind: "photo", blob: await picture(), meta: { w: 800, h: 600 } });
-      await ines.post(me.pk, { kind: "voice", ...tune() });
-    }
-    return { transport, run, away: {}, toggle(name) {
-      this.away[name] = !this.away[name];
-      air.setRange(transport, bots[name].transport, !this.away[name]);
-    } };
-  }
-
   // src/app.js
   var native = Capacitor.isNativePlatform();
-  var sim = native ? null : demo();
   var root = document.getElementById("app");
-  var COLORS = ["#ffc93c", "#ffb3c7", "#9be7d8", "#b9c8ff", "#ffd9a8", "#d6b8f5", "#c9ee8f", "#a9def9"];
+  var COLORS = ["#a9d2ff", "#b9c8ff", "#9fe3ec", "#cdd9f7", "#a5e6d3", "#cfc4fb", "#bfe6ff", "#ffd88a"];
+  var THEMES = [["Bleu", "#1757dd", "#1a7be0", "#8ab8ff"], ["Nuit", "#22315f", "#33508f", "#a9bdf5"], ["Turquoise", "#0a767e", "#12807a", "#5fd3d3"], ["Vert", "#1b7a45", "#3d7f2e", "#7fd9a0"], ["Violet", "#7040d0", "#9a45c8", "#c3a5ff"], ["Framboise", "#c81e5b", "#d8405c", "#ff8fb0"], ["Orange", "#c9421c", "#d2561f", "#ff9a73"], ["Cacao", "#8a4b2a", "#a05a28", "#e3ac87"]];
   var core;
-  var view = { name: "home" };
+  var social;
+  var calls;
+  var view = { name: "tab", tab: "messages" };
   var draft = {};
   var rec = null;
   var progress = {};
   var playing = null;
+  var query = "";
   var urls = /* @__PURE__ */ new Map();
+  var pics = /* @__PURE__ */ new Map();
   function el(tag, props, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
@@ -4010,26 +4353,49 @@ label{display:block;font-weight:650;margin-bottom:6px}
     back: "M15 5l-7 7 7 7",
     send: "M5 12h13M12 5l7 7-7 7",
     mic: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3",
-    photo: "M4 7h3.5L9 4.5h6L16.5 7H20v12H4zM12 16.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8z",
+    micoff: "M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-.4 1.500M5.500 11.500a6.500 6.500 0 0 0 11 4.700M12 18v3M4 4l16 16",
+    photo: "M4 7h3.500L9 4.500h6L16.500 7H20v12H4zM12 16.200a3.400 3.400 0 1 0 0-6.800 3.400 3.400 0 0 0 0 6.800z",
     trash: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13",
-    group: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14c2.200.9 3.500 3 3.500 6",
+    group: "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 4.500a3.500 3.500 0 0 1 0 6.300M18 14c2.200.9 3.500 3 3.500 6",
     clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
     one: "M5 13l4.500 4.500L19 7",
     two: "M1.500 13l4.500 4.500L15.500 7M12 16l1.500 1.500L23 7",
     play: "M8 5l11 7-11 7z",
     pause: "M8 5v14M16 5v14",
-    close: "M6 6l12 12M18 6L6 18"
+    close: "M6 6l12 12M18 6L6 18",
+    chat: "M12 4c5 0 9 3.200 9 7.500S17 19 12 19c-1 0-2-.1-2.900-.4L4 20.500l1.200-4C3.800 15.200 3 13.400 3 11.500 3 7.200 7 4 12 4z",
+    story: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 3.500a9 9 0 0 1 6 0M18.500 5.800a9 9 0 0 1 2.400 5.300M20.500 15a9 9 0 0 1-3.600 4.600M12.500 21a9 9 0 0 1-5.800-1.800M3.800 15.700a9 9 0 0 1-.3-6.200",
+    phone: "M6.500 3.500h3l1.700 4.500-2.200 1.600a12 12 0 0 0 5.400 5.400l1.600-2.200 4.500 1.700v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z",
+    gear: "M12 15.200a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM10.300 3h3.400l.5 2.600 1.900 1.100 2.500-.9 1.700 3-2 1.700v2.200l2 1.700-1.700 3-2.500-.9-1.900 1.100-.5 2.600h-3.400l-.5-2.600-1.900-1.100-2.500.9-1.700-3 2-1.700v-2.200l-2-1.700 1.700-3 2.500.9 1.900-1.100z",
+    search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500",
+    plus: "M12 5v14M5 12h14",
+    eye: "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 14.800a2.800 2.800 0 1 0 0-5.600 2.800 2.800 0 0 0 0 5.600z",
+    text: "M5 6h14M12 6v13",
+    air: "M4 14a11 11 0 0 1 16 0M7.500 17a6 6 0 0 1 9 0M12 20h.01"
   };
   function icon(name, size = 24) {
     const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
-    for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", width: size, height: size, fill: name === "play" ? "currentColor" : "none", stroke: "currentColor", "stroke-width": size < 20 ? 2.6 : 2.1, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) s.setAttribute(k, v);
+    for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", width: size, height: size, fill: name === "play" ? "currentColor" : "none", stroke: "currentColor", "stroke-width": size < 20 ? 2.6 : size > 40 ? 1.7 : 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) s.setAttribute(k, v);
     p.setAttribute("d", PATHS[name]);
     s.append(p);
     return s;
   }
   var ico = (name, label, onclick, cls = "") => el("button", { class: "ico " + cls, "aria-label": label, onclick, type: "button" }, icon(name));
-  var colorOf = (k) => COLORS[(k?.startsWith?.("g:") ? 5 : core.contacts.get(k)?.color || 0) % COLORS.length];
-  var avatar = (name, color, on, size) => el("span", { class: "av" + (on ? " on" : ""), "aria-hidden": "true", style: `background:${color};${size ? `width:${size}px;height:${size}px;font-size:${size * 0.4}px` : ""}` }, ([...name.trim()][0] || "?").toUpperCase());
+  function avatar(k, on, size) {
+    const me = k === core.pk, c = me ? core.me : core.contacts.get(k), group = k.startsWith("g:"), name = group ? "" : c?.name || "?";
+    const n = el("span", { class: "av" + (on ? " on" : ""), "aria-hidden": "true", style: `background:${COLORS[(group ? 5 : c?.color || 0) % COLORS.length]};${size ? `width:${size}px;height:${size}px;font-size:${size * 0.4}px` : ""}` }, group ? icon("group", size ? size * 0.5 : 26) : ([...name.trim()][0] || "?").toUpperCase());
+    if (c?.ph) {
+      const put = (u) => n.replaceChildren(el("img", { src: u, alt: "" }));
+      if (pics.has(k)) put(pics.get(k));
+      else core.store.getBlob("pic:" + k).then((b) => {
+        if (b) {
+          if (!pics.has(k)) pics.set(k, URL.createObjectURL(new Blob([b], { type: "image/jpeg" })));
+          put(pics.get(k));
+        }
+      });
+    }
+    return n;
+  }
   var hour = (t) => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   function day(t) {
     const d = new Date(t), today = /* @__PURE__ */ new Date(), y = /* @__PURE__ */ new Date();
@@ -4048,10 +4414,11 @@ label{display:block;font-weight:650;margin-bottom:6px}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => n.remove(), 3500);
   }
-  function sheet(title, items) {
+  function sheet(title, items, after) {
     const close = () => {
       over.remove();
       closers.delete(close);
+      after?.();
     };
     const over = el("div", { class: "over", onclick: (e) => e.target === over && close() }, el(
       "div",
@@ -4068,20 +4435,61 @@ label{display:block;font-weight:650;margin-bottom:6px}
     over.querySelector("button").focus();
   }
   var closers = /* @__PURE__ */ new Set();
+  var pickFile = (fn) => {
+    const i = el("input", { type: "file", accept: "image/*", id: "pickfile", hidden: true, onchange: () => {
+      if (i.files[0]) fn(i.files[0]);
+      i.remove();
+    } });
+    document.getElementById("pickfile")?.remove();
+    document.body.append(i);
+    i.click();
+  };
+  async function shrink(file, side, limit, square) {
+    const src = URL.createObjectURL(file), img = new Image();
+    try {
+      img.src = src;
+      await img.decode();
+      const W = img.naturalWidth, H = img.naturalHeight, s = square ? Math.min(W, H) : 0, k = Math.min(1, side / (square ? s : Math.max(W, H))), c = document.createElement("canvas");
+      c.width = Math.round((s || W) * k);
+      c.height = Math.round((s || H) * k);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, s ? (W - s) / 2 : 0, s ? (H - s) / 2 : 0, s || W, s || H, 0, 0, c.width, c.height);
+      let blob;
+      for (const q of [0.72, 0.6, 0.45, 0.3, 0.18]) {
+        blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
+        if (blob.size < limit) break;
+      }
+      return { blob: new Uint8Array(await blob.arrayBuffer()), meta: { w: c.width, h: c.height } };
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  }
+  function paint() {
+    const [, a, b, light] = THEMES[core.me?.theme ?? 0] || THEMES[0], mode = core.me?.mode || "auto", dark = mode === "dark" || mode === "auto" && matchMedia("(prefers-color-scheme:dark)").matches, st = document.documentElement.style, t = dark ? light : a;
+    document.documentElement.classList.toggle("dark", dark);
+    st.setProperty("--a1", a);
+    st.setProperty("--a2", b);
+    st.setProperty("--tint", t);
+    st.setProperty("--wash", [1, 3, 5].map((i) => parseInt(t.substr(i, 2), 16)).join());
+  }
+  async function prefs(p) {
+    Object.assign(core.me, p);
+    await core.store.put("me", core.me);
+    paint();
+  }
   function chatInfo(chat) {
     if (chat.startsWith("g:")) {
       const g = core.groups.get(chat), others = g.members.filter((m) => m.k !== core.pk), on2 = others.filter((m) => core.online(m.k)).length;
-      return { group: g, name: g.name, color: COLORS[5], on: on2 > 0, status: g.left ? "Groupe quitt\xE9" : on2 ? `${on2} \xE0 port\xE9e sur ${others.length}` : "Personne \xE0 port\xE9e" };
+      return { group: g, name: g.name, on: on2 > 0, status: g.left ? "Groupe quitt\xE9" : on2 ? `${on2} \xE0 port\xE9e sur ${others.length}` : "Personne \xE0 port\xE9e" };
     }
     const c = core.contacts.get(chat), on = core.online(chat) && !c.blocked;
-    return { contact: c, name: c.name, color: colorOf(chat), on, status: c.blocked ? "Bloqu\xE9" : on ? "\xC0 port\xE9e" : "Hors de port\xE9e" };
+    return { contact: c, name: c.name, on, status: c.blocked ? "Bloqu\xE9" : on ? "\xC0 port\xE9e" : "Hors de port\xE9e" };
   }
   function preview(m, chat) {
     const who = m.from === core.pk ? "" : chat.startsWith("g:") ? core.memberName(chat, m.from) + " : " : "";
-    if (m.kind === "text") return who + m.body;
-    if (m.kind === "photo") return who + "Photo";
-    if (m.kind === "voice") return who + `Vocal (${mmss(m.meta?.dur || 0)})`;
-    return system(m);
+    return m.kind === "text" ? who + m.body : m.kind === "photo" ? who + "Photo" : m.kind === "voice" ? who + `Vocal (${mmss(m.meta?.dur || 0)})` : system(m);
   }
   function system(m) {
     const me = m.from === core.pk, n = core.memberName(m.chat, m.from);
@@ -4096,6 +4504,9 @@ label{display:block;font-weight:650;margin-bottom:6px}
     const [name, label] = all(["read"]) ? ["two", "Lu"] : all(["read", "delivered"]) ? ["two", "Re\xE7u"] : s.some((x) => x === "pending") ? ["clock", "En attente de port\xE9e"] : ["one", "Envoy\xE9"];
     return el("span", { class: label === "Lu" ? "read" : "", role: "img", "aria-label": label, title: label }, icon(name, size));
   }
+  var scrollNext = false;
+  var queued = false;
+  var pressed = false;
   function go(name, data = {}) {
     if (rec) cancelRec();
     stopAudio();
@@ -4103,144 +4514,444 @@ label{display:block;font-weight:650;margin-bottom:6px}
     scrollNext = true;
     render();
   }
-  var scrollNext = false;
-  var queued = false;
+  var tab = (t) => go("tab", { tab: t });
   function refresh() {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      if (pressed) {
         queued = false;
-        render(true);
-      });
-    }
+        return setTimeout(refresh, 120);
+      }
+      queued = false;
+      render(true);
+    });
   }
+  addEventListener("pointerdown", () => {
+    pressed = true;
+  }, true);
+  for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, () => setTimeout(() => {
+    pressed = false;
+  }, 30), true);
   function render(soft) {
     if (!core.me) {
       if (!soft || !root.firstChild) root.replaceChildren(welcome());
       return;
     }
-    if (view.name === "home") {
-      const old = root.querySelector(".home")?.scrollTop || 0;
-      root.replaceChildren(...home());
-      root.querySelector(".home").scrollTop = old;
-    } else if (view.name === "chat") renderChat(soft);
-    else if (!soft || view.name === "info") {
+    callScreen();
+    if (view.name === "tab") return renderTab(soft);
+    if (view.name === "chat") return renderChat(soft);
+    if (!soft || view.name === "info") {
       const old = soft ? root.querySelector(".page")?.scrollTop || 0 : 0;
-      root.replaceChildren(...{ info, profile, newGroup: () => pick(null), addTo: () => pick(view.chat) }[view.name]());
+      root.replaceChildren(...{ info, newGroup: () => pick(null), addTo: () => pick(view.chat), people }[view.name]());
       if (soft) root.querySelector(".page").scrollTop = old;
     }
   }
   var bar = (title, back2) => el("div", { class: "bar" }, ico("back", "Retour", back2), el("b", { style: "font-size:20px" }, title));
+  var empty = (ic, title, text2, ...more) => el("div", { class: "empty" }, el("div", { class: "art" }, icon(ic, 50)), el("b", null, title), text2, more);
+  var TABS = [["messages", "Messages", "chat"], ["stories", "Stories", "story"], ["calls", "Appels", "phone"], ["settings", "R\xE9glages", "gear"]];
+  function renderTab(soft) {
+    const t = view.tab;
+    if (!soft || !root.querySelector(".tabs")) {
+      const act = { messages: ["plus", "Nouvelle discussion", () => go("people")], stories: ["plus", "Ajouter une story", newStory], calls: ["plus", "Nouvel appel", () => go("people", { call: true })] }[t];
+      root.replaceChildren(
+        el("div", { class: "top" }, el("header", null, el("h1", null, t === "messages" ? "Port\xE9e" : TABS.find((x) => x[0] === t)[1]), act && ico(...act)), t === "messages" && el("div", { class: "near" })),
+        el("main", { class: "body" }, t === "messages" && el("label", { class: "find" }, icon("search", 20), el("input", { id: "find", type: "search", placeholder: "Rechercher", "aria-label": "Rechercher", value: query, oninput: (e) => {
+          query = e.target.value;
+          list();
+        } })), el("div", { class: "list" })),
+        el("nav", { class: "tabs", role: "tablist" })
+      );
+      if (t === "settings") root.querySelector(".list").append(settings());
+    }
+    if (t === "messages") near();
+    if (t !== "settings") list();
+    if (t === "calls" && calls.missed) calls.markSeen().then(tabs);
+    tabs();
+  }
+  function tabs() {
+    const n = { messages: [...core.byChat.values()].flat().filter((m) => m.unread).length, stories: new Set(social.live().filter((s) => s.from !== core.pk && !s.viewed).map((s) => s.from)).size, calls: view.tab === "calls" ? 0 : calls.missed };
+    root.querySelector(".tabs")?.replaceChildren(...TABS.map(([id, label, ic]) => el("button", { role: "tab", "aria-selected": String(view.tab === id), onclick: () => tab(id) }, icon(ic), el("span", null, label), n[id] ? el("span", { class: "badge", "aria-label": `${n[id]} \xE0 voir` }, n[id]) : null)));
+  }
+  var list = () => root.querySelector(".list")?.replaceChildren(...[{ messages: chatList, stories: storyList, calls: callList }[view.tab]()].flat(3).filter(Boolean));
+  function near() {
+    const box = root.querySelector(".near"), people2 = core.nearby(), key = people2.map((c) => c.k + c.name + c.ph).join() + core.state;
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    box.replaceChildren(
+      el("div", null, el("span", { class: "scan" + (core.state === "on" ? " go" : "") }, icon("air", 28)), people2.length ? el("span", null, "\xC0 port\xE9e") : ""),
+      ...people2.length ? people2.map((c) => el("button", { "aria-label": `\xC9crire \xE0 ${c.name}, \xE0 port\xE9e`, onclick: () => go("chat", { chat: c.k }) }, avatar(c.k), el("span", null, c.name))) : [el("div", { class: "nobody" }, core.state === "on" ? "Je cherche les t\xE9l\xE9phones autour de toi\u2026" : "Recherche arr\xEAt\xE9e")]
+    );
+  }
+  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Port\xE9e n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."], web: ["Un site ne peut pas utiliser le Bluetooth. Installe l\u2019appli sur ton t\xE9l\xE9phone pour trouver des gens."] };
+  var warn = () => {
+    const w = WARN[core.state];
+    return w && el("div", { class: "note", role: "status" }, el("span", null, w[0]), w[1] && el("button", { onclick: fixRadio }, w[1]));
+  };
+  var shortDate = (at) => new Date(at).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? hour(at) : new Date(at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  function chatList() {
+    const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), q = norm(query.trim());
+    const all = [.../* @__PURE__ */ new Set([...core.byChat.keys(), ...core.groups.keys()])].filter((c) => core.byChat.get(c)?.length || c.startsWith("g:"));
+    const rows = all.map((chat) => {
+      const last = core.byChat.get(chat)?.at(-1);
+      return { chat, i: chatInfo(chat), last, at: last?.at || core.groups.get(chat)?.at || 0 };
+    }).sort((a, b) => b.at - a.at).filter((r) => !q || norm(r.i.name).includes(q) || (core.byChat.get(r.chat) || []).some((m) => m.kind === "text" && norm(m.body).includes(q)));
+    return [warn(), rows.map(({ chat, i, last, at }) => {
+      const un = (core.byChat.get(chat) || []).filter((m) => m.unread).length, typing = core.whoTypes(chat);
+      return el(
+        "button",
+        { class: "row", onclick: () => go("chat", { chat }) },
+        avatar(chat, i.on),
+        el("span", { class: "mid" }, el("b", null, i.name), el("span", { class: "sub" }, !typing && last?.from === core.pk && ticks(last), el("span", null, typing ? "\xE9crit\u2026" : last ? preview(last, chat) : ""))),
+        el("span", { class: "end" }, shortDate(at), un ? el("span", { class: "badge", "aria-label": `${un} non lus` }, un) : null)
+      );
+    }), !rows.length && (q ? el("p", { class: "empty" }, "Aucun r\xE9sultat.") : empty("chat", "Aucune discussion", "Quand quelqu\u2019un ouvre Port\xE9e pr\xE8s de toi, il appara\xEEt en haut. Touche-le pour lui \xE9crire."))];
+  }
+  function people() {
+    const all = [...core.contacts.values()].filter((c) => !c.blocked).sort((a, b) => core.online(b.k) - core.online(a.k) || a.name.localeCompare(b.name));
+    return [bar(view.call ? "Nouvel appel" : "Nouvelle discussion", () => tab(view.call ? "calls" : "messages")), el(
+      "main",
+      { class: "page" },
+      !view.call && all.length > 0 && el("button", { class: "row", onclick: () => go("newGroup") }, avatar("g:"), el("span", { class: "mid" }, el("b", null, "Nouveau groupe"))),
+      all.map((c) => el("button", { class: "row", onclick: () => view.call ? call(c.k) : go("chat", { chat: c.k }) }, avatar(c.k, core.online(c.k)), el("span", { class: "mid" }, el("b", null, c.name), el("span", { class: "sub" }, core.online(c.k) ? "\xC0 port\xE9e" : "Hors de port\xE9e")), view.call && icon("phone"))),
+      !all.length && empty("air", "Personne pour l\u2019instant", "Les gens que tu croises avec Port\xE9e ouverte s\u2019ajoutent ici tout seuls.")
+    )];
+  }
+  var STORY_BG = THEMES.map((t) => `linear-gradient(160deg,${t[1]},${t[2]})`);
+  var ago = (t) => {
+    const m = Math.floor((Date.now() - t) / 6e4);
+    return m < 1 ? "\xC0 l\u2019instant" : m < 60 ? `Il y a ${m} min` : `Il y a ${Math.floor(m / 60)} h`;
+  };
+  function storyList() {
+    const live = social.live(), mine = live.filter((s) => s.from === core.pk), by = /* @__PURE__ */ new Map();
+    for (const s of live) if (s.from !== core.pk) by.set(s.from, [...by.get(s.from) || [], s]);
+    const who = [...by].sort((a, b) => b[1].at(-1).at - a[1].at(-1).at), fresh = who.filter(([, l]) => l.some((s) => !s.viewed)), old = who.filter(([, l]) => l.every((s) => s.viewed));
+    const line = ([k, l], isNew) => el("button", { class: "row", onclick: () => watch(k) }, el("span", { class: "ring" + (isNew ? " new" : "") }, avatar(k)), el("span", { class: "mid" }, el("b", null, core.contacts.get(k)?.name), el("span", { class: "sub" }, ago(l.at(-1).at))));
+    return [
+      el(
+        "button",
+        { class: "row", onclick: () => mine.length ? watch(core.pk) : newStory() },
+        mine.length ? el("span", { class: "ring new" }, avatar(core.pk)) : el("span", { class: "plus" }, avatar(core.pk, false, 60), el("i", null, icon("plus", 14))),
+        el("span", { class: "mid" }, el("b", null, "Ma story"), el("span", { class: "sub" }, mine.length ? `${plural(mine.length, "story").replace("storys", "stories")}, ${ago(mine.at(-1).at).toLowerCase()}` : "Photo ou texte, visible 24 h"))
+      ),
+      fresh.length > 0 && [el("p", { class: "h" }, "Nouvelles"), fresh.map((x) => line(x, true))],
+      old.length > 0 && [el("p", { class: "h" }, "D\xE9j\xE0 vues"), old.map((x) => line(x))],
+      !who.length && empty("story", "Aucune story autour de toi", "Les stories passent de t\xE9l\xE9phone \xE0 t\xE9l\xE9phone quand vous vous croisez, puis disparaissent au bout de 24 h.", el("button", { class: "btn", onclick: newStory }, "Cr\xE9er ma story"))
+    ];
+  }
+  function newStory() {
+    sheet("Nouvelle story", [["Photo", () => pickFile(storyPhoto)], ["Texte", storyText]]);
+  }
+  function full(cls, ...kids) {
+    const n = el("div", { class: "full " + cls, role: "dialog" }, ...kids), close = () => {
+      n.remove();
+      closers.delete(close);
+      n.onclose?.();
+    };
+    closers.add(close);
+    document.body.append(n);
+    return [n, close];
+  }
+  var share = async (s) => {
+    await social.post(s);
+    toast("Story ajout\xE9e, visible 24 h");
+    tab("stories");
+  };
+  function storyText() {
+    let color = core.me.theme ?? 0;
+    const ta = el("textarea", { id: "story", maxlength: 300, placeholder: "\xC9cris quelque chose", "aria-label": "Texte de la story", oninput: () => {
+      ok.disabled = !ta.value.trim();
+    } });
+    const ok = el("button", { class: "ico", disabled: true, "aria-label": "Publier", onclick: () => {
+      close();
+      share({ body: ta.value, color });
+    } }, icon("send"));
+    const [n, close] = full(
+      "",
+      el("div", { class: "hd", style: "padding-top:calc(10px + var(--top))" }, el("span", { class: "mid" }, el("b", null, "Ma story")), ico("close", "Fermer", () => close())),
+      el("div", { class: "stage" }, ta),
+      el("div", { class: "ft" }, el("button", { onclick: () => {
+        color = (color + 1) % STORY_BG.length;
+        n.style.background = STORY_BG[color];
+      } }, "Changer la couleur"), ok)
+    );
+    n.style.background = STORY_BG[color];
+    ta.focus();
+  }
+  async function storyPhoto(file) {
+    let p;
+    try {
+      p = await shrink(file, 1080, 15e4);
+    } catch {
+      return toast("Cette image ne peut pas \xEAtre lue.");
+    }
+    const u = URL.createObjectURL(new Blob([p.blob], { type: "image/jpeg" })), cap = el("input", { id: "cap", maxlength: 200, placeholder: "Ajouter une l\xE9gende", "aria-label": "L\xE9gende" });
+    const [n, close] = full(
+      "",
+      el("div", { class: "hd", style: "padding-top:calc(10px + var(--top))" }, el("span", { class: "mid" }, el("b", null, "Ma story")), ico("close", "Fermer", () => close())),
+      el("div", { class: "stage" }, el("img", { src: u, alt: "Aper\xE7u" })),
+      el("div", { class: "ft" }, cap, ico("send", "Publier", () => {
+        close();
+        share({ body: cap.value, ...p });
+      }))
+    );
+    n.onclose = () => URL.revokeObjectURL(u);
+  }
+  function watch(k) {
+    const all = social.live().filter((s) => s.from === k), me = k === core.pk;
+    if (!all.length) return;
+    let i = me ? 0 : Math.max(0, all.findIndex((s) => !s.viewed)), timer, left = 6e3, t0;
+    const bars = el("div", { class: "bars" }, all.map(() => el("i"))), stage = el("div", { class: "stage" }), when = el("small"), ft = el("div", { class: "ft" });
+    const [n, close] = full("", bars, el("div", { class: "hd" }, avatar(k, false, 42), el("span", { class: "mid" }, el("b", null, me ? "Ma story" : core.contacts.get(k).name), el("br"), when), ico("close", "Fermer", () => close())), stage, ft);
+    n.onclose = () => {
+      clearTimeout(timer);
+      refresh();
+    };
+    const step = (d) => {
+      if (i + d >= all.length) return close();
+      i = Math.max(0, i + d);
+      show();
+    };
+    const hold = () => {
+      clearTimeout(timer);
+      left -= Date.now() - t0;
+      n.classList.add("paused");
+    }, run = () => {
+      if (!n.isConnected) return;
+      n.classList.remove("paused");
+      t0 = Date.now();
+      clearTimeout(timer);
+      timer = setTimeout(() => step(1), Math.max(300, left));
+    };
+    const zone = (d, label) => {
+      let at;
+      return el("button", { "aria-label": label, onpointerdown: () => {
+        at = Date.now();
+        hold();
+      }, onpointerup: () => {
+        if (Date.now() - at < 300) step(d);
+        else run();
+      }, onpointercancel: run, onkeydown: (e) => {
+        if (e.key === "Enter" || e.key === " ") step(d);
+      } });
+    };
+    function show() {
+      const s = all[i];
+      left = 6e3;
+      [...bars.children].forEach((b, j) => {
+        b.className = j < i ? "d" : "";
+        void b.offsetWidth;
+        if (j === i) b.className = "n";
+      });
+      when.textContent = ago(s.at);
+      n.style.background = s.kind === "text" ? STORY_BG[s.color % STORY_BG.length] : "#0a1020";
+      const img = s.kind === "photo" && el("img", { alt: s.body || "Photo" });
+      stage.replaceChildren(zone(-1, "Pr\xE9c\xE9dente"), zone(1, "Suivante"), ...img ? [img, s.body && el("div", { class: "cap" }, s.body)].filter(Boolean) : [el("div", { class: "big" }, s.body)]);
+      if (img) url(s).then((u) => {
+        img.src = u;
+      }, () => {
+      });
+      if (me) {
+        const v = Object.keys(s.seen);
+        ft.replaceChildren(el("button", { onclick: () => {
+          hold();
+          sheet(v.length ? "Vue par " + v.map((x) => core.contacts.get(x)?.name || "?").join(", ") : "Personne ne l\u2019a encore vue", [], run);
+        } }, icon("eye"), `${v.length} vue${v.length > 1 ? "s" : ""}`), el("button", { onclick: () => {
+          hold();
+          sheet("Supprimer cette story ?", [["Supprimer", () => {
+            close();
+            social.remove(s.id);
+          }, true]], run);
+        } }, icon("trash"), "Supprimer"));
+      } else {
+        social.view(s.id);
+        const inp = el("input", { id: "reply", maxlength: 1e3, placeholder: "R\xE9pondre", "aria-label": "R\xE9pondre", enterkeyhint: "send", onfocus: hold, onblur: run, onkeydown: (e) => e.key === "Enter" && reply() }), reply = () => {
+          if (!inp.value.trim()) return;
+          core.post(k, { body: inp.value, meta: { story: s.kind === "photo" ? s.body || "Photo" : s.body } });
+          inp.value = "";
+          inp.blur();
+          toast("R\xE9ponse envoy\xE9e");
+        };
+        ft.replaceChildren(inp, ico("send", "Envoyer", reply));
+      }
+      run();
+    }
+    show();
+  }
+  var CALLED = { noanswer: "Pas de r\xE9ponse", cancelled: "Annul\xE9", refused: "Refus\xE9", declined: "Refus\xE9", busy: "Occup\xE9", missed: "Appel manqu\xE9" };
+  var inText = (c) => c.state === "done" ? `${c.dir === "out" ? "Sortant" : "Entrant"}, ${mmss(c.dur)}` : CALLED[c.state];
+  function callList() {
+    return [
+      warn(),
+      calls.log.map((c) => {
+        const k = core.contacts.get(c.k);
+        return k && el("button", { class: "row", "aria-label": `Rappeler ${k.name}`, onclick: () => call(c.k) }, avatar(c.k, core.online(c.k)), el("span", { class: "mid" }, el("b", null, k.name), el("span", { class: "sub" + (c.state === "missed" ? " miss" : "") }, el("span", null, inText(c)))), el("span", { class: "end" }, shortDate(c.at)), icon("phone"));
+      }),
+      !calls.log.length && empty("phone", "Aucun appel", "Parle de vive voix avec quelqu\u2019un \xE0 port\xE9e, sans r\xE9seau ni forfait.", el("button", { class: "btn", onclick: () => go("people", { call: true }) }, "Appeler quelqu\u2019un"))
+    ];
+  }
+  var call = (k) => calls.call(k).catch((e) => toast(e.message));
+  var callBox;
+  var callTimer;
+  var ring;
+  function callScreen() {
+    const c = calls.now;
+    if (!c) {
+      callBox?.remove();
+      callBox = null;
+      clearInterval(callTimer);
+      return ringing(false);
+    }
+    const key = c.id + c.state + c.muted;
+    ringing(c.state === "ringing" ? "in" : c.state === "calling" ? "out" : false);
+    if (callBox?.dataset.key === key) return;
+    callBox?.remove();
+    clearInterval(callTimer);
+    const p = el("p"), act = (ic, label, fn, cls, pressed2) => el("div", null, el("button", { class: cls, "aria-label": label, "aria-pressed": pressed2, onclick: fn }, icon(ic, 30)), label);
+    const say = () => {
+      p.textContent = c.state === "active" ? c.gone ? "Reconnexion\u2026" : mmss((Date.now() - c.since) / 1e3) : { calling: "Appel\u2026", ringing: "Appel Bluetooth entrant", joining: "Connexion\u2026" }[c.state];
+    };
+    say();
+    callTimer = setInterval(say, 500);
+    callBox = el(
+      "div",
+      { class: "full call", role: "dialog", "aria-label": "Appel", "data-key": key },
+      el("h1", null, core.contacts.get(c.k).name),
+      p,
+      el("div", { class: "halo" }, avatar(c.k)),
+      el("div", { class: "acts" }, c.state === "ringing" ? [act("phone", "Refuser", () => calls.hang(), "no"), act("phone", "R\xE9pondre", () => calls.accept().catch((e) => toast(e.message)), "yes")] : [act(c.muted ? "micoff" : "mic", c.muted ? "Micro coup\xE9" : "Couper", () => calls.mute(), "", String(!!c.muted)), act("phone", "Raccrocher", () => calls.hang(), "no")])
+    );
+    document.body.append(callBox);
+  }
+  function ringing(kind) {
+    if (ring?.kind === kind || !ring && !kind) return;
+    if (ring) {
+      clearInterval(ring.t);
+      ring.ctx.close().catch(() => {
+      });
+      ring = null;
+      navigator.vibrate?.(0);
+    }
+    if (!kind) return;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(), beat = () => {
+      if (kind === "in") navigator.vibrate?.([400, 200, 400]);
+      (kind === "in" ? [[659, 0], [784, 0.16], [988, 0.32], [784, 0.6], [988, 0.76]] : [[425, 0]]).forEach(([f, at]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at, d = kind === "in" ? 0.3 : 1;
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(kind === "in" ? 0.3 : 0.06, t + 0.02);
+        g.gain.linearRampToValueAtTime(0, t + d);
+        o.connect(g).connect(ctx.destination);
+        o.start(t);
+        o.stop(t + d);
+      });
+    };
+    ring = { kind, ctx, t: setInterval(beat, kind === "in" ? 2200 : 3500) };
+    beat();
+  }
   function colorPicker(value, set) {
-    const box = el("div", { class: "cols", role: "group", "aria-label": "Couleur" });
-    COLORS.forEach((c, i) => box.append(el("button", { type: "button", style: `background-color:${c}`, "aria-label": `Couleur ${i + 1}`, "aria-pressed": String(i === value), onclick: () => {
+    const box = el("div", { class: "cols", role: "group", "aria-label": "Couleur de l\u2019appli" });
+    THEMES.forEach(([name, a, b], i) => box.append(el("button", { type: "button", style: `background:linear-gradient(135deg,${a},${b})`, "aria-label": name, "aria-pressed": String(i === value), onclick: () => {
       set(i);
-      [...box.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-    } })));
+      [...box.children].forEach((x, j) => x.setAttribute("aria-pressed", String(i === j)));
+    } }, icon("one"))));
     return box;
   }
+  var readPic = (file, fn) => shrink(file, 256, 3e4, true).then((p) => fn(p.blob), () => toast("Cette image ne peut pas \xEAtre lue."));
+  function settings() {
+    const face = el("button", { class: "cam", "aria-label": "Changer la photo de profil", onclick: () => {
+      const change = () => pickFile((f) => readPic(f, async (b) => {
+        await social.setPhoto(b);
+        draw();
+        toast("Photo de profil chang\xE9e");
+      }));
+      core.me.ph ? sheet("Photo de profil", [["Choisir une autre photo", change], ["Retirer la photo", () => social.setPhoto(null).then(draw), true]]) : change();
+    } });
+    const draw = () => face.replaceChildren(avatar(core.pk), el("i", null, icon("photo", 18)));
+    draw();
+    const name = el("input", { class: "in", id: "name", maxlength: LIMITS.name, value: core.me.name, autocomplete: "off", enterkeyhint: "done", onkeydown: (e) => e.key === "Enter" && name.blur(), onchange: async () => {
+      if (!name.value.trim()) {
+        name.value = core.me.name;
+        return;
+      }
+      await core.updateProfile(name.value, core.me.color);
+      toast("Nom enregistr\xE9");
+    } });
+    const seg = el("div", { class: "seg", role: "group", "aria-label": "Apparence" }, [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]].map(([m, l]) => el("button", { "aria-pressed": String((core.me.mode || "auto") === m), onclick: (e) => {
+      prefs({ mode: m });
+      [...seg.children].forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    } }, l)));
+    const blocked = [...core.contacts.values()].filter((c) => c.blocked);
+    return el(
+      "div",
+      { class: "set" },
+      el("div", { class: "hero" }, face),
+      el("h2", null, "Nom"),
+      name,
+      el("h2", null, "Couleur de l\u2019appli"),
+      colorPicker(core.me.theme ?? 0, (i) => prefs({ theme: i })),
+      el("h2", null, "Apparence"),
+      seg,
+      blocked.length > 0 && [el("h2", null, "Personnes bloqu\xE9es"), blocked.map((c) => el("div", { class: "row", style: "padding-inline:0" }, avatar(c.k), el("span", { class: "mid" }, el("b", null, c.name)), el("button", { class: "btn alt", onclick: () => core.setBlocked(c.k, false).then(() => render()) }, "D\xE9bloquer")))],
+      el("h2", null, "Bon \xE0 savoir"),
+      el("p", { class: "dim" }, "Ton nom, ta photo et tes stories sont visibles par les personnes proches qui ont Port\xE9e ouverte. Messages, stories et appels passent seulement quand l\u2019appli est ouverte des deux c\xF4t\xE9s. Tout reste sur les t\xE9l\xE9phones : supprimer l\u2019appli efface tes messages."),
+      el("div", { class: "stack" }, el("button", { class: "btn bad", onclick: () => sheet("Vider l\u2019historique des appels ?", [["Vider", () => calls.clear().then(() => toast("Historique vid\xE9")), true]]) }, "Vider l\u2019historique des appels"))
+    );
+  }
   function welcome() {
-    let color = Math.floor(Math.random() * COLORS.length);
+    let theme = 0, photo2 = null;
     const input = el("input", { class: "in", id: "name", maxlength: LIMITS.name, autocomplete: "given-name", placeholder: "Ton pr\xE9nom", oninput: () => {
       btn.disabled = !input.value.trim();
     } });
-    const btn = el("button", { class: "btn", disabled: true }, "Commencer");
+    const btn = el("button", { class: "btn", disabled: true }, "Commencer"), pic = el("span", { class: "av", style: "background:var(--fill);color:var(--soft)" }, icon("photo", 42));
     return el(
       "form",
       { class: "hi", onsubmit: async (e) => {
         e.preventDefault();
         if (!input.value.trim()) return;
         btn.disabled = true;
-        await core.createProfile(input.value, color);
+        await core.createProfile(input.value, Math.floor(Math.random() * COLORS.length));
+        await prefs({ theme });
+        if (photo2) await social.setPhoto(photo2);
         render();
         startRadio();
       } },
-      el("h1", null, "Port\xE9e"),
-      el("p", { class: "lead" }, "\xC9cris aux t\xE9l\xE9phones autour de toi, en Bluetooth. Ni internet, ni num\xE9ro, ni compte."),
-      el("label", { for: "name" }, "Comment tu t\u2019appelles ?"),
-      input,
-      el("div", { style: "height:22px" }),
-      el("label", null, "Ta couleur"),
-      colorPicker(color, (c) => {
-        color = c;
-      }),
-      btn
+      el("div", { class: "top" }, el("h1", null, "Port\xE9e"), el("p", null, "Messages, stories et appels avec les gens autour de toi, en Bluetooth. Sans internet, sans num\xE9ro.")),
+      el(
+        "div",
+        { class: "sheetin" },
+        el("div", { class: "hero" }, el("button", { type: "button", class: "cam", "aria-label": "Ajouter une photo de profil", onclick: () => pickFile((f) => readPic(f, (b) => {
+          photo2 = b;
+          pic.replaceChildren(el("img", { src: URL.createObjectURL(new Blob([b], { type: "image/jpeg" })), alt: "" }));
+        })) }, pic, el("i", null, icon("plus", 18)))),
+        el("div", null, el("label", { for: "name" }, "Comment tu t\u2019appelles ?"), input),
+        el("div", null, el("span", { class: "lab" }, "Couleur de l\u2019appli"), colorPicker(theme, (i) => {
+          theme = i;
+          core.me = { theme };
+          paint();
+          core.me = void 0;
+        })),
+        btn
+      )
     );
   }
-  function radar() {
-    const near = core.nearby().sort((a, b) => a.k < b.k ? -1 : 1), show = near.slice(0, 6), box = el("div", { class: "radar" });
-    for (const r of [150, 270, 390, 520]) box.append(el("i", { style: `width:${r}px` }));
-    if (core.state === "on") box.append(el("i", { class: "pulse" }));
-    show.forEach((c, i) => {
-      const s = core.rssi(c.k) ?? -70, r = s > -62 ? 104 : s > -76 ? 132 : 152, a = Math.PI * (show.length === 1 ? 0.5 : 0.13 + 0.74 * i / (show.length - 1));
-      const x = Math.cos(a) * r * 1.12, y = Math.sin(a) * r * 0.86 + 12;
-      box.append(el("button", { class: "peer", style: `left:calc(50% - ${x.toFixed(0)}px);bottom:${y.toFixed(0)}px`, "aria-label": `\xC9crire \xE0 ${c.name}, \xE0 port\xE9e`, onclick: () => go("chat", { chat: c.k }) }, avatar(c.name, colorOf(c.k)), el("span", null, c.name)));
-    });
-    const me = avatar(core.me.name, COLORS[core.me.color % COLORS.length], false, 54);
-    me.classList.add("me");
-    box.append(me);
-    return [box, near.length];
-  }
-  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Port\xE9e n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."] };
-  function home() {
-    const [box, n] = radar(), w = WARN[core.state];
-    const chats = [.../* @__PURE__ */ new Set([...core.byChat.keys(), ...core.groups.keys()])].filter((c) => core.byChat.get(c)?.length || c.startsWith("g:")).map((chat) => ({ chat, last: core.byChat.get(chat)?.at(-1), at: core.byChat.get(chat)?.at(-1)?.at || core.groups.get(chat)?.at || 0 })).sort((a, b) => b.at - a.at);
-    const meBtn = ico("group", "Mon profil", () => go("profile"));
-    meBtn.replaceChildren(avatar(core.me.name, COLORS[core.me.color % COLORS.length], false, 36));
-    return [
-      el(
-        "main",
-        { class: "home" },
-        el(
-          "section",
-          { class: "field" },
-          el("header", null, el("h1", null, "Port\xE9e"), meBtn),
-          el("p", { class: "say" }, n ? `${plural(n, "personne")} \xE0 port\xE9e` : core.state === "on" ? "Personne \xE0 port\xE9e. Ouvre Port\xE9e sur un autre t\xE9l\xE9phone, \xE0 moins de 20 m\xE8tres." : ""),
-          box
-        ),
-        w && el("div", { class: "warn", role: "alert" }, w[0], w[1] && el("button", { onclick: fixRadio }, w[1])),
-        sim && demoBox(),
-        chats.length ? el("div", { style: "padding-top:8px" }, chats.map(({ chat, last, at }) => {
-          const i = chatInfo(chat), un = (core.byChat.get(chat) || []).filter((m) => m.unread).length, typing = core.whoTypes(chat);
-          return el(
-            "button",
-            { class: "row", onclick: () => go("chat", { chat }) },
-            avatar(i.name, i.color, i.on),
-            el("span", { class: "mid" }, el("b", null, i.name), el("span", { class: "sub" }, !typing && last?.from === core.pk && ticks(last), el("span", null, typing ? "\xE9crit\u2026" : last ? preview(last, chat) : ""))),
-            el("span", { class: "end" }, new Date(at).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? hour(at) : new Date(at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }), un ? el("span", { class: "badge", "aria-label": plural(un, "message") + " non lus" }, un) : null)
-          );
-        })) : el("p", { class: "empty" }, n ? "Touche quelqu\u2019un dans le cercle pour lui \xE9crire." : "Tes discussions appara\xEEtront ici.")
-      ),
-      el("button", { class: "btn fab", onclick: () => core.contacts.size ? go("newGroup") : toast("Croise d\u2019abord quelqu\u2019un \xE0 port\xE9e.") }, icon("group"), "Nouveau groupe")
-    ];
-  }
-  var demoBox = () => el(
-    "div",
-    { class: "demo" },
-    "D\xE9mo : ces contacts sont simul\xE9s, aucun Bluetooth n\u2019est utilis\xE9 ici.",
-    el("button", { onclick: () => {
-      sim.toggle("In\xE8s");
-      refresh();
-    } }, sim.away["In\xE8s"] ? "Faire revenir In\xE8s \xE0 port\xE9e" : "\xC9loigner In\xE8s pour voir un message attendre")
-  );
   function renderChat(soft) {
     const chat = view.chat, i = chatInfo(chat);
     if (!soft || !root.querySelector(".log")) {
-      root.replaceChildren(el("div", { class: "bar" }, ico("back", "Retour", () => go("home")), el("button", { class: "who", onclick: () => go("info", { chat }) })), el("div", { class: "log", role: "log" }), el("div", { class: "foot" }));
+      root.replaceChildren(el("div", { class: "bar" }, ico("back", "Retour", () => tab("messages")), el("button", { class: "who", onclick: () => go("info", { chat }) }), !i.group && ico("phone", "Appeler", () => call(chat))), el("div", { class: "log", role: "log" }), el("div", { class: "foot" }));
       foot(chat, i);
     } else if (!!root.querySelector(".gone") !== !!(i.group?.left || i.contact?.blocked)) foot(chat, i);
     const t = core.whoTypes(chat);
-    root.querySelector(".who").replaceChildren(avatar(i.name, i.color, i.on), el("span", null, el("b", null, i.name), el("small", null, t ? i.group ? core.memberName(chat, t) + " \xE9crit\u2026" : "\xE9crit\u2026" : i.status)));
-    const log = root.querySelector(".log"), stick = scrollNext || log.scrollHeight - log.scrollTop - log.clientHeight < 80, top = log.scrollTop;
+    root.querySelector(".who").replaceChildren(avatar(chat, i.on), el("span", null, el("b", null, i.name), el("small", null, t ? i.group ? core.memberName(chat, t) + " \xE9crit\u2026" : "\xE9crit\u2026" : i.status)));
+    const log = root.querySelector(".log"), stick = scrollNext || log.scrollHeight - log.scrollTop - log.clientHeight < 80, top = log.scrollTop, out = [];
     let lastDay = "", prev;
-    const out = [];
-    const all = core.byChat.get(chat) || [], list = all.slice(-(view.limit || 150));
-    if (all.length > list.length) out.push(el("button", { class: "day", onclick: () => {
+    const all = core.byChat.get(chat) || [], list2 = all.slice(-(view.limit || 150));
+    if (all.length > list2.length) out.push(el("button", { class: "day", onclick: () => {
       view.limit = (view.limit || 150) + 200;
       render(true);
     } }, "Afficher les messages pr\xE9c\xE9dents"));
-    if (!all.length) out.push(el("p", { class: "note" }, i.on ? "Dis bonjour : le message part directement, de t\xE9l\xE9phone \xE0 t\xE9l\xE9phone." : "\xC9cris quand m\xEAme : le message partira quand vous serez \xE0 port\xE9e."));
-    for (const m of list) {
+    if (!all.length) out.push(el("p", { class: "sys" }, i.on ? "Dis bonjour : le message part directement, de t\xE9l\xE9phone \xE0 t\xE9l\xE9phone." : "\xC9cris quand m\xEAme : le message partira quand vous serez \xE0 port\xE9e."));
+    for (const m of list2) {
       const d = day(m.at);
       if (d !== lastDay) {
         out.push(el("div", { class: "day" }, d));
@@ -4256,7 +4967,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
     if (document.visibilityState === "visible" && all.some((m) => m.unread)) core.markRead(chat);
   }
   function bubble(m, chat, first) {
-    if (!["text", "photo", "voice"].includes(m.kind)) return el("div", { class: "note" }, system(m));
+    if (!["text", "photo", "voice"].includes(m.kind)) return el("div", { class: "sys" }, system(m));
     const me = m.from === core.pk, pr = progress[m.id];
     const n = el(
       "div",
@@ -4265,6 +4976,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
         menu(m, chat);
       } },
       !me && first && chat.startsWith("g:") && el("div", { class: "name" }, core.memberName(chat, m.from)),
+      m.meta?.story && el("span", { class: "re" }, "Story : " + m.meta.story),
       m.kind === "photo" ? photo(m) : m.kind === "voice" ? vox(m) : null,
       m.body ? el("div", { class: "txt" }, m.body) : null,
       me && pr != null && pr < 1 && Object.values(m.status).some((s) => s === "pending") ? el("div", { class: "prog", role: "progressbar", "aria-label": "Envoi" }, el("i", { "data-prog": m.id, style: `width:${pr * 100}%` })) : null,
@@ -4409,25 +5121,10 @@ label{display:block;font-weight:650;margin-bottom:6px}
   }
   async function sendPhoto(chat, file) {
     try {
-      const src = URL.createObjectURL(file), img = new Image();
-      img.src = src;
-      await img.decode();
-      const k = Math.min(1, 1080 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
-      c.width = Math.round(img.naturalWidth * k);
-      c.height = Math.round(img.naturalHeight * k);
-      const g = c.getContext("2d");
-      g.fillStyle = "#fff";
-      g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(src);
-      let blob;
-      for (const q of [0.62, 0.45, 0.3, 0.18]) {
-        blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
-        if (blob.size < 14e4) break;
-      }
+      const p = await shrink(file, 1080, 14e4);
       scrollNext = true;
-      await core.post(chat, { kind: "photo", blob: new Uint8Array(await blob.arrayBuffer()), meta: { w: c.width, h: c.height } });
-    } catch (e) {
+      await core.post(chat, { kind: "photo", ...p });
+    } catch {
       toast("Cette photo ne peut pas \xEAtre envoy\xE9e.");
     }
   }
@@ -4440,7 +5137,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
       await r.start();
     } catch {
       rec = null;
-      return toast(sim ? "Le micro n\u2019est pas accessible dans cette d\xE9mo." : "Autorise le micro dans les r\xE9glages pour envoyer un vocal.");
+      return toast("Autorise le micro dans les r\xE9glages pour envoyer un vocal.");
     }
     if (view.chat !== chat) {
       await r.stop();
@@ -4467,39 +5164,17 @@ label{display:block;font-weight:650;margin-bottom:6px}
     scrollNext = true;
     await core.post(chat, { kind: "voice", ...out });
   }
-  function profile() {
-    let color = core.me.color;
-    const input = el("input", { class: "in", id: "name", maxlength: LIMITS.name, value: core.me.name });
-    return [bar("Mon profil", () => go("home")), el(
-      "form",
-      { class: "page", onsubmit: async (e) => {
-        e.preventDefault();
-        await core.updateProfile(input.value, color);
-        toast("Profil enregistr\xE9");
-        go("home");
-      } },
-      el("label", { for: "name" }, "Nom"),
-      input,
-      el("div", { style: "height:20px" }),
-      el("label", null, "Couleur"),
-      colorPicker(color, (c) => {
-        color = c;
-      }),
-      el("button", { class: "btn" }, "Enregistrer"),
-      el("h2", null, "Ce qu\u2019il faut savoir"),
-      el("p", { class: "dim" }, "Les messages restent sur les t\xE9l\xE9phones : si tu supprimes l\u2019appli, ils sont perdus. Ton pr\xE9nom est visible par les personnes proches qui ont Port\xE9e ouverte. L\u2019appli doit \xEAtre ouverte des deux c\xF4t\xE9s pour \xE9changer.")
-    )];
-  }
   function info() {
     const chat = view.chat, i = chatInfo(chat), g = i.group;
     const clear = ["Vider", () => core.clearChat(chat).then(() => toast("Discussion vid\xE9e")), true];
-    return [bar(i.name, () => go("chat", { chat })), el(
+    return [bar("Infos", () => go("chat", { chat })), el(
       "main",
       { class: "page" },
-      el("div", { style: "display:flex;gap:16px;align-items:center" }, avatar(i.name, i.color, i.on, 72), el("div", null, el("b", { style: "font-size:22px" }, i.name), el("p", { class: "dim" }, i.status))),
+      el("div", { class: "hero" }, avatar(chat, false), el("b", { style: "font-size:26px;line-height:1.1" }, i.name), el("p", { class: "dim" }, i.status)),
+      !g && !i.contact.blocked && el("div", { class: "duo" }, el("button", { class: "btn alt", onclick: () => go("chat", { chat }) }, icon("chat", 22), "\xC9crire"), el("button", { class: "btn alt", onclick: () => call(chat) }, icon("phone", 22), "Appeler")),
       g ? [
         el("h2", null, plural(g.members.length, "membre")),
-        g.members.map((m) => el("div", { class: "row" }, avatar(core.memberName(chat, m.k), m.k === core.pk ? COLORS[core.me.color % COLORS.length] : colorOf(m.k), core.online(m.k)), el("span", { class: "mid" }, el("b", null, core.memberName(chat, m.k)), el("span", { class: "sub" }, m.k === g.by ? "A cr\xE9\xE9 le groupe" : core.online(m.k) ? "\xC0 port\xE9e" : m.k === core.pk ? "" : "Hors de port\xE9e")))),
+        g.members.map((m) => el("div", { class: "row" }, avatar(m.k, core.online(m.k)), el("span", { class: "mid" }, el("b", null, core.memberName(chat, m.k)), el("span", { class: "sub" }, m.k === g.by ? "A cr\xE9\xE9 le groupe" : core.online(m.k) ? "\xC0 port\xE9e" : m.k === core.pk ? "" : "Hors de port\xE9e")))),
         el("p", { class: "dim" }, "Chaque membre re\xE7oit les messages quand il est \xE0 port\xE9e de la personne qui les a \xE9crits.")
       ] : [el("h2", null, "Code de s\xE9curit\xE9"), el("p", { class: "code" }, core.safetyCode(chat)), el("p", { class: "dim" }, `Comparez ce code sur vos deux \xE9crans. S\u2019il est identique, vous parlez bien \xE0 ${i.name} et personne d\u2019autre ne peut lire vos messages.`)],
       el(
@@ -4513,7 +5188,7 @@ label{display:block;font-weight:650;margin-bottom:6px}
   }
   function pick(chat) {
     const g = chat && core.groups.get(chat), chosen = /* @__PURE__ */ new Set();
-    const people = [...core.contacts.values()].filter((c) => !c.blocked && !g?.members.some((m) => m.k === c.k)).sort((a, b) => core.online(b.k) - core.online(a.k) || a.name.localeCompare(b.name));
+    const people2 = [...core.contacts.values()].filter((c) => !c.blocked && !g?.members.some((m) => m.k === c.k)).sort((a, b) => core.online(b.k) - core.online(a.k) || a.name.localeCompare(b.name));
     const input = el("input", { class: "in", id: "gname", maxlength: LIMITS.name, placeholder: "Rando dimanche", oninput: () => check() });
     const btn = el("button", { class: "btn", disabled: true, onclick: async () => {
       btn.disabled = true;
@@ -4528,17 +5203,17 @@ label{display:block;font-weight:650;margin-bottom:6px}
     const check = () => {
       btn.disabled = !chosen.size || !g && !input.value.trim();
     };
-    return [bar(g ? "Ajouter des membres" : "Nouveau groupe", () => g ? go("info", { chat }) : go("home")), el(
+    return [bar(g ? "Ajouter des membres" : "Nouveau groupe", () => g ? go("info", { chat }) : tab("messages")), el(
       "main",
       { class: "page" },
       !g && [el("label", { for: "gname" }, "Nom du groupe"), input, el("h2", null, "Membres")],
-      people.length ? people.map((c) => {
+      people2.length ? people2.map((c) => {
         const r = el("button", { class: "row", role: "checkbox", "aria-checked": "false", onclick: () => {
           const on = !chosen.has(c.k);
           on ? chosen.add(c.k) : chosen.delete(c.k);
           r.setAttribute("aria-checked", String(on));
           check();
-        } }, avatar(c.name, colorOf(c.k), core.online(c.k)), el("span", { class: "mid" }, el("b", null, c.name), el("span", { class: "sub" }, core.online(c.k) ? "\xC0 port\xE9e" : "Hors de port\xE9e")), el("span", { class: "tick" }, icon("one", 16)));
+        } }, avatar(c.k, core.online(c.k)), el("span", { class: "mid" }, el("b", null, c.name), el("span", { class: "sub" }, core.online(c.k) ? "\xC0 port\xE9e" : "Hors de port\xE9e")), el("span", { class: "tick" }, icon("one", 16)));
         return r;
       }) : el("p", { class: "dim" }, "Tous tes contacts sont d\xE9j\xE0 dans ce groupe."),
       el("div", { class: "stack" }, btn)
@@ -4563,15 +5238,30 @@ label{display:block;font-weight:650;margin-bottom:6px}
   }
   function back() {
     if (closers.size) return [...closers].at(-1)();
-    if (view.name === "home") return native && App.minimizeApp?.();
+    if (calls.now) return;
+    if (view.name === "tab") return view.tab !== "messages" ? tab("messages") : native && App.minimizeApp?.();
     if (view.name === "info") return go("chat", { chat: view.chat });
     if (view.name === "addTo") return go("info", { chat: view.chat });
-    go("home");
+    tab(view.call ? "calls" : "messages");
   }
   async function main() {
-    const store = native ? await new IdbStore().open() : new MemoryStore();
-    core = new Core({ transport: native ? new NativeTransport() : sim.transport, store, timing: sim ? { fallback: 700 } : {} });
+    const store = await new IdbStore().open();
+    core = new Core({ transport: native ? new NativeTransport() : new WebTransport(), store });
+    social = new Social(core);
+    calls = new Calls(core, () => new CallAudio());
+    social.on("pic", (k) => {
+      const u = pics.get(k);
+      pics.delete(k);
+      if (u) setTimeout(() => URL.revokeObjectURL(u), 1e3);
+    });
     core.on("change", refresh);
+    calls.on("change", () => {
+      callScreen();
+      refresh();
+    });
+    calls.on("end", (c) => {
+      if (c.dir === "out" && CALLED[c.state] && c.state !== "cancelled") toast(CALLED[c.state]);
+    });
     core.on("progress", ({ id, p }) => {
       const first = progress[id] == null;
       progress[id] = p;
@@ -4583,7 +5273,10 @@ label{display:block;font-weight:650;margin-bottom:6px}
       if (!(view.name === "chat" && view.chat === m.chat)) navigator.vibrate?.(60);
     });
     await core.load();
-    if (sim && !core.me) await core.createProfile("Moi", 0);
+    await social.load();
+    await calls.load();
+    paint();
+    matchMedia("(prefers-color-scheme:dark)").addEventListener?.("change", paint);
     const vv = window.visualViewport, size = () => {
       root.style.setProperty("--vh", vv.height + "px");
       window.scrollTo(0, 0);
@@ -4597,20 +5290,24 @@ label{display:block;font-weight:650;margin-bottom:6px}
     document.addEventListener("keydown", (e) => e.key === "Escape" && back());
     document.addEventListener("visibilitychange", () => {
       if (!native) return;
-      document.hidden ? core.pause() : core.resume();
-      if (!document.hidden) refresh();
+      if (document.hidden) {
+        if (!calls.now) core.pause();
+      } else {
+        core.resume();
+        refresh();
+      }
     });
     if (native) App.addListener("backButton", back);
+    setInterval(() => {
+      social.prune();
+      if (view.name === "tab" && view.tab === "stories") refresh();
+    }, 6e4);
     render();
     if (core.me) await startRadio();
-    sim?.run(core);
   }
   main().catch((e) => {
     root.textContent = "Port\xE9e n\u2019a pas pu d\xE9marrer : " + e.message;
   });
-  if (sim) window.portee = { get core() {
-    return core;
-  }, sim };
 })();
 /*! Bundled license information:
 

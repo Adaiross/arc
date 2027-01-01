@@ -7713,7 +7713,7 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
   }
   var warnNet = () => !net.up && el("div", { class: "note", role: "status" }, el("span", null, "Pas de connexion internet. Tes messages partiront d\xE8s qu\u2019elle revient."));
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
-  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Blink n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."], web: [IOS ? "Sur iPhone, Apple bloque le Bluetooth des sites. Une extension gratuite pour Safari le d\xE9bloque." : "Ce navigateur n\u2019a pas le Bluetooth.", "Comment faire"], weboff: ["Allume le Bluetooth de cet appareil.", "R\xE9essayer"] };
+  var WARN = { off: ["Le Bluetooth est \xE9teint.", "Activer"], denied: ["Blink n\u2019a pas le droit d\u2019utiliser le Bluetooth.", "Autoriser"], error: ["Le Bluetooth ne r\xE9pond pas.", "R\xE9essayer"], unsupported: ["Ce t\xE9l\xE9phone n\u2019a pas le Bluetooth basse \xE9nergie."], web: [IOS ? "Sur iPhone, Apple bloque le Bluetooth des sites. Une extension gratuite pour Safari le d\xE9bloque." : "Ce navigateur n\u2019a pas le Bluetooth.", IOS ? "Ajouter l\u2019extension" : "Comment faire"], weboff: ["Allume le Bluetooth de cet appareil.", "R\xE9essayer"] };
   var warn = () => {
     const w = WARN[core.state];
     return w && el("div", { class: "note", role: "status" }, el("span", null, w[0]), w[1] && el("button", { onclick: fixRadio }, w[1]));
@@ -8025,6 +8025,7 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
       el("h2", null, "Apparence"),
       seg,
       blocked.length > 0 && [el("h2", null, "Personnes bloqu\xE9es"), blocked.map((c) => el("div", { class: "row", style: "padding-inline:0" }, avatar(c.k), el("span", { class: "mid" }, el("b", null, c.name)), el("button", { class: "btn alt", onclick: () => core.setBlocked(c.k, false).then(() => render()) }, "D\xE9bloquer")))],
+      !native && IOS && [el("h2", null, "Bluetooth dans Safari"), core.state === "web" ? el("button", { class: "btn", style: "width:100%", onclick: bluetoothHelp }, "Ajouter l\u2019extension") : el("p", { class: "dim" }, "Extension active.")],
       el("h2", null, "Bon \xE0 savoir"),
       el("p", { class: "dim" }, "Ton nom, ta photo et tes stories sont visibles par les personnes proches qui ont Blink ouvert. Stories, appels et messages Bluetooth passent quand l\u2019appli est ouverte des deux c\xF4t\xE9s. Les messages normaux attendent l\u2019autre jusqu\u2019\xE0 14 jours sur des relais publics, chiffr\xE9s : les relais ne voient ni qui \xE9crit, ni quoi. Supprimer l\u2019appli efface tes messages et ton code ami."),
       el("div", { class: "stack" }, el("button", { class: "btn bad", onclick: () => sheet("Vider l\u2019historique des appels ?", [["Vider", () => calls.clear().then(() => toast("Historique vid\xE9")), true]]) }, "Vider l\u2019historique des appels"))
@@ -8369,14 +8370,14 @@ label,.lab{display:block;font-weight:650;margin-bottom:7px}
       over.remove();
       closers.delete(close);
     };
-    const steps = IOS ? ["Installe beacio, gratuite sur l\u2019App Store (iOS 18 ou plus). Elle n\u2019est pas faite par Blink.", "Ouvre Blink dans Safari, pas dans une autre appli.", "Touche le bouton \xE0 gauche de la barre d\u2019adresse, puis \xAB G\xE9rer les extensions \xBB, et active beacio.", "Touche \xE0 nouveau ce bouton, puis beacio, et autorise ce site. Pas besoin d\u2019autoriser tous les sites.", "Reviens ici et touche le bouton de recherche."] : ["Ouvre Blink dans Chrome ou Edge, sur Android, Windows ou Mac.", "Allume le Bluetooth de l\u2019appareil.", "Touche le bouton de recherche."];
+    const steps = IOS ? ["Installe beacio avec le bouton ci-dessus (iOS 18 ou plus). Ce n\u2019est pas Blink qui la fabrique.", "Ouvre Blink dans Safari, pas dans une autre appli.", "Touche le bouton \xE0 gauche de la barre d\u2019adresse, puis \xAB G\xE9rer les extensions \xBB, et active beacio.", "Touche \xE0 nouveau ce bouton, puis beacio, et autorise ce site. Pas besoin d\u2019autoriser tous les sites.", "Reviens ici et touche le bouton de recherche."] : ["Ouvre Blink dans Chrome ou Edge, sur Android, Windows ou Mac.", "Allume le Bluetooth de l\u2019appareil.", "Touche le bouton de recherche."];
     const over = el("div", { class: "over", onclick: (e) => e.target === over && close() }, el(
       "div",
       { class: "sheet help", role: "dialog", "aria-label": "Activer le Bluetooth" },
-      el("p", { style: "font-size:21px;font-weight:700" }, IOS ? "Le Bluetooth dans Safari" : "Le Bluetooth sur ce site"),
+      el("p", { style: "font-size:21px;font-weight:700" }, IOS ? "Ajouter l\u2019extension Safari" : "Le Bluetooth sur ce site"),
+      IOS && link("https://apps.apple.com/app/id6761301368", "Installer beacio, gratuit"),
       el("ol", null, steps.map((t) => el("li", null, t))),
       el("p", { class: "dim" }, "L\u2019autre personne doit avoir l\u2019appli Blink install\xE9e et ouverte : un site ne peut pas se rendre visible. Sinon, l\u2019onglet Normal marche partout."),
-      IOS && link("https://apps.apple.com/app/id6761301368", "Voir beacio sur l\u2019App Store"),
       IOS && window.top !== window && link(SITE, "Ouvrir Blink seul dans Safari"),
       el("button", { onclick: close }, "Fermer")
     ));
